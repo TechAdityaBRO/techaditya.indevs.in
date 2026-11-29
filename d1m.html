@@ -2,580 +2,718 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>D1M Studios — Design with intent</title>
-<meta name="description" content="D1M Studios. Graphic design, motion, and web development. Founded by Darshil.">
-<meta name="theme-color" content="#0a0806">
-<link rel="icon" type="image/webp" href="icon.webp">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D1M Studios — Make it Iconic</title>
+<meta name="description" content="D1M Studios is a graphic design and motion studio founded by Darshil. Every pixel is intentional. Every frame is a statement.">
+<meta name="theme-color" content="#050308">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0a0806;
-    --gold: #fbbf24;
-    --gold-bright: #fcd34d;
-    --amber: #fb923c;
+    --bg: #050308;
+    --violet: #a78bfa;
+    --violet-bright: #c4b5fd;
+    --violet-deep: #7c3aed;
+    --magenta: #e879f9;
     --text: #ffffff;
     --text-2: rgba(255,255,255,0.7);
     --text-3: rgba(255,255,255,0.4);
     --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   }
+  /* ─── LIGHT THEME OVERRIDE — uncomment to flip ───
+  :root {
+    --bg: #f6f4ff;
+    --text: #0a0612;
+    --text-2: rgba(10,6,18,0.7);
+    --text-3: rgba(10,6,18,0.45);
+  }
+  */
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
     background: var(--bg); color: var(--text);
     font-family: 'Inter', system-ui, sans-serif; line-height: 1.6;
     overflow-x: hidden; -webkit-font-smoothing: antialiased;
-    min-height: 100vh; position: relative;
+    min-height: 100vh;
   }
-  ::selection { background: rgba(251,191,36,0.3); color: #fff; }
+  ::selection { background: rgba(167,139,250,0.4); color: #fff; }
   a { color: inherit; text-decoration: none; }
   img { max-width: 100%; display: block; }
 
-  .planes-bg {
-    position: fixed; inset: 0; z-index: -2;
-    pointer-events: none; overflow: hidden;
-    perspective: 800px; perspective-origin: 50% 50%;
+  /* ─── Fighter-jet background (procedural, no API) ─── */
+  .jet-bg {
+    position: fixed; inset: 0; z-index: -1;
+    pointer-events: none; opacity: 0.85;
   }
-  .plane {
-    position: absolute; width: 80px; height: 8px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    opacity: 0.4; animation: planeFly linear infinite;
-  }
-  @keyframes planeFly {
-    0% { transform: translate3d(-100px, 0, -500px) rotateX(45deg); opacity: 0; }
-    10% { opacity: 0.5; }
-    90% { opacity: 0.5; }
-    100% { transform: translate3d(calc(100vw + 100px), 0, 100px) rotateX(45deg); opacity: 0; }
-  }
-  .plane:nth-child(1) { top: 10%; animation-duration: 18s; }
-  .plane:nth-child(2) { top: 25%; animation-duration: 22s; animation-delay: 2s; width: 120px; }
-  .plane:nth-child(3) { top: 40%; animation-duration: 16s; animation-delay: 4s; }
-  .plane:nth-child(4) { top: 55%; animation-duration: 25s; animation-delay: 1s; width: 60px; }
-  .plane:nth-child(5) { top: 70%; animation-duration: 20s; animation-delay: 3s; width: 140px; }
-  .plane:nth-child(6) { top: 85%; animation-duration: 19s; animation-delay: 5s; }
-  @media (pointer: coarse), (max-width: 768px) { .planes-bg { display: none; } }
+  .jet-bg canvas { width: 100%; height: 100%; display: block; }
+  body > :not(.jet-bg) { position: relative; z-index: 1; }
 
-  .grid-bg {
-    position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    background-image:
-      linear-gradient(rgba(251,191,36,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(251,191,36,0.03) 1px, transparent 1px);
-    background-size: 50px 50px;
-    mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
-    -webkit-mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+  /* ─── Cursor trail ─── */
+  .cursor-trail {
+    position: fixed; top: 0; left: 0; width: 12px; height: 12px;
+    border-radius: 50%; background: var(--violet);
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%); opacity: 0; transition: opacity 0.2s;
+    box-shadow: 0 0 20px var(--violet), 0 0 40px rgba(167,139,250,0.5);
+    mix-blend-mode: screen;
   }
+  @media (pointer: coarse), (max-width: 768px) { .cursor-trail { display: none; } }
 
+  /* ─── Nav — D1M only ─── */
   .nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
     display: flex; align-items: center; justify-content: space-between;
-    padding: 1rem clamp(1rem, 4vw, 3rem);
-    background: rgba(10, 8, 6, 0.8);
+    padding: 1.25rem clamp(1.5rem, 5vw, 3rem);
+    background: rgba(5, 3, 8, 0.72);
     backdrop-filter: blur(20px) saturate(180%);
     -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border-bottom: 1px solid rgba(251,191,36,0.2);
+    border-bottom: 1px solid rgba(167,139,250,0.2);
   }
   .brand {
-    display: flex; align-items: center; gap: 0.6rem;
-    font-weight: 900; font-size: 0.95rem;
-    letter-spacing: 0.08em; text-transform: uppercase;
-    font-family: 'JetBrains Mono', monospace;
-    color: var(--gold-bright);
+    display: flex; align-items: center; gap: 0.7rem;
+    font-weight: 900; font-size: 1rem; letter-spacing: 0.08em;
+    text-transform: uppercase; font-family: 'JetBrains Mono', monospace;
   }
   .brand-mark {
-    width: 32px; height: 32px; border-radius: 8px;
-    background: linear-gradient(135deg, var(--gold), var(--amber));
-    display: grid; place-items: center;
-    font-size: 1rem; color: #0a0806;
-    box-shadow: 0 0 20px rgba(251,191,36,0.5);
+    width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace; font-weight: 900;
+    font-size: 0.85rem; color: #fff;
+    background: linear-gradient(135deg, var(--violet-deep), var(--magenta));
+    box-shadow: 0 0 18px rgba(167,139,250,0.5);
   }
-  .nav-links { display: flex; gap: clamp(0.75rem, 2vw, 1.5rem); font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; }
+  .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+  .nav-links {
+    display: flex; gap: clamp(1rem, 3vw, 2rem);
+    font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+  }
   .nav-links a { color: var(--text-2); transition: color .3s; }
-  .nav-links a:hover { color: var(--gold-bright); }
+  .nav-links a:hover { color: var(--violet-bright); }
+  @media (max-width: 900px) {
+    .nav-links { gap: 0.8rem; font-size: 0.7rem; }
+    .nav-links a[data-hide-sm] { display: none; }
+  }
 
+  /* ─── Hero ─── */
   .hero {
-    min-height: 100vh; display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    text-align: center; padding: 6rem 1.5rem;
+    padding: 10rem 1.5rem 5rem; text-align: center;
+    max-width: 1000px; margin: 0 auto;
   }
-  .hero-eyebrow {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    padding: 0.4rem 0.9rem;
-    border: 1px solid rgba(251,191,36,0.4);
-    border-radius: 50px;
-    background: rgba(251,191,36,0.08);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem; letter-spacing: 0.15em;
-    text-transform: uppercase; color: var(--gold-bright);
-    margin-bottom: 2rem;
+  .eyebrow {
+    display: inline-block; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.2em; color: var(--violet-bright);
+    text-transform: uppercase; margin-bottom: 1.5rem;
+    padding: 0.4rem 1rem; border: 1px solid rgba(167,139,250,0.3);
+    border-radius: 50px; background: rgba(167,139,250,0.08);
   }
-  .hero-title {
-    font-size: clamp(2.5rem, 10vw, 8rem);
-    font-weight: 900; line-height: 0.95;
-    letter-spacing: -0.04em; margin-bottom: 1.5rem;
-  }
-  .hero-title .word {
-    display: block;
-    background: linear-gradient(110deg, #ffffff 0%, var(--gold-bright) 50%, #ffffff 100%);
-    background-size: 300% 100%;
-    -webkit-background-clip: text; background-clip: text;
+  .hero h1 {
+    font-size: clamp(2.8rem, 9vw, 7rem); font-weight: 900;
+    letter-spacing: -0.04em; line-height: 0.95; margin-bottom: 1.5rem;
+    background: linear-gradient(110deg, #fff 0%, #c4b5fd 40%, #e879f9 60%, #fff 100%);
+    background-size: 250% 100%; -webkit-background-clip: text; background-clip: text;
     -webkit-text-fill-color: transparent; color: transparent;
-    animation: titleSheen 5s ease-in-out infinite;
+    animation: heroSheen 6s ease-in-out infinite;
   }
-  .hero-title .word.accent {
-    background: linear-gradient(110deg, var(--gold) 0%, var(--amber) 50%, var(--gold) 100%);
-    background-size: 300% 100%;
-    -webkit-background-clip: text; background-clip: text;
-    font-style: italic; font-weight: 400;
-  }
-  @keyframes titleSheen {
+  @keyframes heroSheen {
     0%, 100% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
   }
-  .hero-sub {
-    max-width: 55ch; color: var(--text-2);
-    font-size: clamp(0.95rem, 3vw, 1.1rem);
-    line-height: 1.7; margin-bottom: 2rem;
+  .hero p {
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+    color: var(--text-2); max-width: 60ch; margin: 0 auto;
   }
-  .hero-sub strong { color: var(--gold-bright); }
-  .hero-cta { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    padding: 0.8rem 1.5rem; border-radius: 12px;
-    font-size: 0.85rem; font-weight: 600;
-    font-family: 'JetBrains Mono', monospace;
-    text-transform: uppercase; letter-spacing: 0.05em;
-    transition: all 0.3s var(--ease-smooth);
+  .hero-cta {
+    display: flex; gap: 1rem; justify-content: center;
+    margin-top: 2.25rem; flex-wrap: wrap;
   }
-  .btn-primary {
-    background: linear-gradient(135deg, var(--gold), var(--amber));
-    color: #0a0806;
-    box-shadow: 0 8px 30px rgba(251,191,36,0.4);
-  }
-  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(251,191,36,0.6); }
-  .btn-ghost {
-    border: 1px solid rgba(251,191,36,0.4);
-    color: var(--gold-bright);
-    background: rgba(251,191,36,0.05);
-  }
-  .btn-ghost:hover { background: rgba(251,191,36,0.15); transform: translateY(-3px); }
 
-  .section { padding: 5rem 1.5rem; max-width: 1200px; margin: 0 auto; }
-  .section-head { margin-bottom: 2.5rem; text-align: center; }
-  .section-num {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem; color: var(--gold);
+  /* ─── Sections ─── */
+  .section { padding: 5rem 1.5rem; max-width: 1100px; margin: 0 auto; }
+  .section-head {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
     letter-spacing: 0.2em; text-transform: uppercase;
-    margin-bottom: 0.5rem;
+    color: var(--violet); margin-bottom: 1rem;
   }
-  .section-head h2 {
-    font-size: clamp(1.6rem, 5vw, 2.8rem);
-    font-weight: 900; letter-spacing: -0.03em;
+  .section-title {
+    font-size: clamp(2rem, 5vw, 3rem); font-weight: 900;
+    letter-spacing: -0.03em; margin-bottom: 2.5rem;
   }
+  .reveal-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal-up.in { opacity: 1; transform: translateY(0); }
 
-  /* D1M Hub Card — featured */
-  .hub-card {
-    display: block;
-    padding: clamp(1.5rem, 4vw, 2.5rem);
-    background: linear-gradient(135deg, rgba(251,191,36,0.15), rgba(251,146,60,0.08));
-    border: 1px solid rgba(251,191,36,0.4);
-    border-radius: 20px;
-    box-shadow: 0 20px 60px rgba(251,191,36,0.15);
-    transition: all 0.4s var(--ease-smooth);
-  }
-  .hub-card:hover {
-    border-color: var(--gold);
-    transform: translateY(-4px);
-    box-shadow: 0 25px 70px rgba(251,191,36,0.25);
-  }
-  .hub-badge {
-    display: inline-flex; align-items: center; gap: 0.4rem;
-    padding: 0.3rem 0.75rem;
-    background: rgba(251,191,36,0.2);
-    border: 1px solid rgba(251,191,36,0.5);
-    border-radius: 50px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.62rem; font-weight: 700;
-    text-transform: uppercase; letter-spacing: 0.1em;
-    color: var(--gold-bright);
-    margin-bottom: 1rem;
-  }
-  .hub-title {
-    font-size: clamp(1.5rem, 4vw, 2.2rem);
-    font-weight: 900; line-height: 1.1;
-    letter-spacing: -0.03em;
-    margin-bottom: 0.75rem;
-    background: linear-gradient(135deg, #fff, var(--gold-bright));
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent; color: transparent;
-  }
-  .hub-desc {
-    color: var(--text-2); font-size: 0.9rem;
-    line-height: 1.6; margin-bottom: 1.25rem;
-    max-width: 55ch;
-  }
-  .hub-birds {
-    display: flex; flex-wrap: wrap; gap: 0.5rem;
-    margin-bottom: 1.25rem;
-  }
-  .bird-tag {
-    display: inline-flex; align-items: center; gap: 0.35rem;
-    padding: 0.35rem 0.8rem;
-    background: rgba(0,0,0,0.3);
-    border: 1px solid rgba(251,191,36,0.4);
-    border-radius: 50px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem; font-weight: 600;
-    color: var(--gold-bright);
-  }
-  .hub-cta {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    padding: 0.7rem 1.3rem;
-    background: linear-gradient(135deg, var(--gold), var(--amber));
-    color: #0a0806; font-weight: 700; font-size: 0.85rem;
-    border-radius: 10px;
-    font-family: 'JetBrains Mono', monospace;
-    text-transform: uppercase; letter-spacing: 0.05em;
-    box-shadow: 0 8px 24px rgba(251,191,36,0.3);
-    transition: all 0.3s var(--ease-smooth);
-  }
-  .hub-card:hover .hub-cta { transform: translateX(4px); }
-
-  .graphics-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-    gap: 1rem;
-  }
-  .graphic-card {
-    aspect-ratio: 4 / 3;
-    background: linear-gradient(135deg, rgba(251,191,36,0.1), rgba(251,146,60,0.05));
-    border: 1px solid rgba(251,191,36,0.25);
-    border-radius: 16px;
-    padding: 1.5rem;
-    display: flex; flex-direction: column; justify-content: space-between;
-    transition: all 0.4s var(--ease-smooth);
-  }
-  .graphic-card:hover {
-    border-color: var(--gold);
-    transform: translateY(-4px);
-    box-shadow: 0 20px 50px rgba(251,191,36,0.2);
-  }
-  .graphic-card .num {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.68rem; color: var(--gold);
-    letter-spacing: 0.1em;
-  }
-  .graphic-card h3 { font-size: 1.2rem; font-weight: 800; color: #fff; }
-  .graphic-card p { font-size: 0.82rem; color: var(--text-2); line-height: 1.5; }
-
-  .zapdos-section { padding: 5rem 1.5rem; max-width: 1200px; margin: 0 auto; }
-  .zapdos-card {
-    display: grid; grid-template-columns: 1fr 1fr;
-    gap: 2rem; align-items: center;
-    padding: clamp(1.5rem, 5vw, 3rem);
-    background: linear-gradient(135deg, rgba(251,191,36,0.08), rgba(251,146,60,0.04));
-    border: 1px solid rgba(251,191,36,0.3);
-    border-radius: 20px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-  }
-  @media (max-width: 768px) { .zapdos-card { grid-template-columns: 1fr; } }
-  .zapdos-badge {
-    display: inline-flex; align-items: center; gap: 0.4rem;
-    padding: 0.3rem 0.75rem;
-    background: rgba(251,191,36,0.15);
-    border: 1px solid rgba(251,191,36,0.4);
-    border-radius: 50px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.62rem; font-weight: 700;
-    text-transform: uppercase; letter-spacing: 0.1em;
-    color: var(--gold-bright);
-    margin-bottom: 1rem;
-  }
-  .live-dot {
-    width: 6px; height: 6px; border-radius: 50%;
-    background: #4ade80; box-shadow: 0 0 8px #4ade80;
-    animation: livePulse 2s ease-in-out infinite;
-  }
-  @keyframes livePulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
-  .zapdos-title {
-    font-size: clamp(1.6rem, 4vw, 2.5rem);
-    font-weight: 900; line-height: 1;
-    letter-spacing: -0.03em; margin-bottom: 1rem;
-  }
-  .zapdos-title .bolt {
-    background: linear-gradient(135deg, var(--gold-bright), var(--amber));
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent; color: transparent;
-  }
-  .zapdos-desc { color: var(--text-2); font-size: 0.92rem; line-height: 1.7; margin-bottom: 1.25rem; }
-  .zapdos-meta {
-    display: flex; flex-wrap: wrap; gap: 0.75rem;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.68rem; color: var(--text-3);
-    margin-bottom: 1.5rem;
-  }
-  .chat-window {
-    background: rgba(10, 8, 6, 0.85);
-    border: 1px solid rgba(251,191,36,0.3);
-    border-radius: 14px; overflow: hidden;
-  }
-  .chat-header {
-    display: flex; align-items: center; gap: 0.5rem;
-    padding: 0.7rem 0.9rem;
-    background: rgba(251,191,36,0.1);
-    border-bottom: 1px solid rgba(251,191,36,0.2);
-  }
-  .chat-dots { display: flex; gap: 0.35rem; }
-  .chat-dot { width: 9px; height: 9px; border-radius: 50%; }
-  .chat-dot.r { background: #ff5f57; }
-  .chat-dot.y { background: #febc2e; }
-  .chat-dot.g { background: #28c840; }
-  .chat-title {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.68rem; color: var(--text-2);
-    margin-left: 0.4rem;
-  }
-  .chat-body {
-    padding: 1rem; display: flex; flex-direction: column;
-    gap: 0.6rem; min-height: 180px;
-  }
-  .chat-msg {
-    padding: 0.6rem 0.85rem; border-radius: 10px;
-    font-size: 0.78rem; line-height: 1.5; max-width: 90%;
-  }
-  .chat-msg.bot {
-    background: rgba(251,191,36,0.12);
-    border: 1px solid rgba(251,191,36,0.2);
+  /* ─── Buttons ─── */
+  .btn {
+    display: inline-block; padding: 0.65rem 1.4rem;
+    border-radius: 50px; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem; letter-spacing: 0.05em; color: #fff;
+    border: 1px solid rgba(232,121,249,0.6);
+    background: rgba(232,121,249,0.15);
+    transition: all .3s var(--ease-smooth);
     align-self: flex-start;
   }
-  .chat-msg.user {
+  .btn:hover {
+    background: rgba(232,121,249,0.3); transform: translateY(-2px);
+    box-shadow: 0 0 24px rgba(232,121,249,0.4);
+  }
+  .btn.violet {
+    border-color: rgba(167,139,250,0.6);
     background: rgba(167,139,250,0.15);
+  }
+  .btn.violet:hover {
+    background: rgba(167,139,250,0.3);
+    box-shadow: 0 0 24px rgba(167,139,250,0.4);
+  }
+
+  /* ─── Account / hub card ─── */
+  .account-card {
+    padding: 2.5rem; border-radius: 20px;
     border: 1px solid rgba(167,139,250,0.3);
-    align-self: flex-end;
+    background: radial-gradient(circle at top right, rgba(167,139,250,0.12), transparent 60%),
+                rgba(167,139,250,0.04);
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .account-card h3 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; }
+  .account-card p { color: var(--text-2); max-width: 65ch; }
+  .account-card .note {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+    color: var(--text-3); border-left: 2px solid rgba(167,139,250,0.4);
+    padding-left: 0.8rem; max-width: 65ch;
+  }
+  .account-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .account-grid a {
+    display: block; padding: 1.25rem 1.5rem; border-radius: 14px;
+    border: 1px solid rgba(167,139,250,0.25); background: rgba(167,139,250,0.06);
+    transition: all .3s var(--ease-smooth);
+  }
+  .account-grid a:hover {
+    border-color: rgba(167,139,250,0.6); background: rgba(167,139,250,0.12);
+    transform: translateY(-2px);
+  }
+  .account-grid .k {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.18em; color: var(--violet-bright);
+    text-transform: uppercase; margin-bottom: 0.35rem;
+  }
+  .account-grid .v { font-weight: 800; font-size: 1.05rem; }
+
+  /* ─── Event card ─── */
+  .event-card {
+    padding: 2.5rem; border-radius: 20px;
+    border: 1px solid rgba(232,121,249,0.35);
+    background: radial-gradient(circle at top right, rgba(232,121,249,0.14), transparent 60%),
+                rgba(232,121,249,0.05);
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .event-card .tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.18em; color: var(--magenta); text-transform: uppercase;
+  }
+  .event-card h3 { font-size: clamp(1.5rem, 3.5vw, 2.2rem); font-weight: 900; }
+  .event-card p { color: var(--text-2); max-width: 65ch; }
+  .event-card .fine {
+    font-size: 0.78rem; color: var(--text-3); max-width: 75ch;
+    border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1rem;
+  }
+  .event-card .fine a {
+    color: var(--violet-bright);
+    border-bottom: 1px solid rgba(167,139,250,0.4);
   }
 
-  .contact-section {
-    padding: 5rem 1.5rem;
-    max-width: 900px; margin: 0 auto;
-    text-align: center;
+  /* ─── Champion card ─── */
+  .champ-card {
+    padding: 2.5rem; border-radius: 20px;
+    border: 1px solid rgba(167,139,250,0.3);
+    background: radial-gradient(circle at top left, rgba(167,139,250,0.14), transparent 60%),
+                rgba(5,3,8,0.4);
+    display: flex; flex-direction: column; gap: 0.75rem;
   }
+  .champ-card .tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.18em; color: var(--violet-bright); text-transform: uppercase;
+  }
+  .champ-card h3 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 900; }
+  .champ-card p { color: var(--text-2); max-width: 65ch; }
+
+  /* ─── Rewards card ─── */
+  .rewards-card {
+    padding: 2.5rem; border-radius: 20px;
+    border: 1px solid rgba(167,139,250,0.25);
+    background: rgba(167,139,250,0.04);
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .rewards-card h3 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 900; }
+  .rewards-card p { color: var(--text-2); max-width: 65ch; }
+  .wallet {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;
+  }
+  .wallet span {
+    padding: 0.5rem 1rem; border-radius: 50px;
+    border: 1px solid rgba(167,139,250,0.35);
+    background: rgba(167,139,250,0.08);
+    color: var(--violet-bright);
+  }
+
+  /* ─── Featured collection ─── */
+  .feature-card {
+    padding: 2.5rem; border-radius: 20px;
+    border: 1px solid rgba(232,121,249,0.35);
+    background: radial-gradient(circle at top right, rgba(232,121,249,0.12), transparent 60%),
+                rgba(167,139,250,0.05);
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .feature-card .tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.18em; color: var(--magenta); text-transform: uppercase;
+  }
+  .feature-card h3 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; }
+  .feature-card p { color: var(--text-2); max-width: 65ch; }
+  .feature-pills {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+  }
+  .feature-pills span {
+    padding: 0.35rem 0.85rem;
+    border: 1px solid rgba(167,139,250,0.3);
+    border-radius: 50px; color: var(--violet-bright);
+    background: rgba(167,139,250,0.08);
+  }
+
+  /* ─── Zapdos card ─── */
+  .zapdos-card {
+    padding: 2.5rem; border-radius: 20px;
+    border: 1px solid rgba(167,139,250,0.3);
+    background: radial-gradient(circle at top left, rgba(167,139,250,0.14), transparent 60%),
+                rgba(5,3,8,0.4);
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .zapdos-card h3 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 900; }
+  .zapdos-card p { color: var(--text-2); max-width: 65ch; }
+  .status {
+    display: inline-block; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.15em; padding: 0.3rem 0.7rem;
+    border-radius: 50px; color: #4ade80;
+    background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.35);
+    text-transform: uppercase; align-self: flex-start;
+  }
+
+  /* ─── Services ─── */
+  .services {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+  .service {
+    padding: 2rem 1.75rem; border-radius: 16px;
+    border: 1px solid rgba(167,139,250,0.2);
+    background: rgba(167,139,250,0.03);
+    transition: all .3s var(--ease-smooth);
+  }
+  .service:hover {
+    border-color: rgba(167,139,250,0.5);
+    background: rgba(167,139,250,0.08);
+    transform: translateY(-4px);
+  }
+  .service-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.18em; color: var(--violet); margin-bottom: 0.9rem;
+  }
+  .service h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 0.5rem; }
+  .service p { color: var(--text-3); font-size: 0.9rem; }
+
+  /* ─── Contact ─── */
   .contact-card {
-    padding: clamp(1.5rem, 5vw, 3rem);
-    background: rgba(251,191,36,0.04);
-    border: 1px solid rgba(251,191,36,0.3);
-    border-radius: 20px;
-  }
-  .contact-card h2 {
-    font-size: clamp(1.5rem, 4vw, 2.2rem);
-    font-weight: 900; margin-bottom: 0.75rem;
-  }
-  .contact-card p { color: var(--text-2); margin-bottom: 1.5rem; font-size: 0.9rem; }
-  .contact-email {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    padding: 0.85rem 1.3rem;
-    background: rgba(251,191,36,0.08);
-    border: 1px solid rgba(251,191,36,0.4);
-    border-radius: 10px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: clamp(0.72rem, 2vw, 0.9rem);
-    color: var(--gold-bright);
-    word-break: break-all;
-  }
-
-  .footer {
+    padding: 2.5rem; border-radius: 20px;
+    border: 1px solid rgba(232,121,249,0.3);
+    background: rgba(232,121,249,0.05);
     text-align: center;
-    padding: 2.5rem 1.5rem 2rem;
-    border-top: 1px solid rgba(251,191,36,0.2);
+  }
+  .contact-card h3 {
+    font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 900;
+    margin-bottom: 0.6rem;
+  }
+  .contact-card p { color: var(--text-2); margin-bottom: 1.5rem; }
+  .mail {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.95rem;
+    color: var(--violet-bright);
+    border-bottom: 1px solid rgba(167,139,250,0.4);
+    padding-bottom: 2px; transition: color .3s;
+  }
+  .mail:hover { color: var(--magenta); }
+  .social-row {
+    display: flex; flex-wrap: wrap; gap: 1rem;
+    justify-content: center; margin-top: 1.75rem;
+  }
+  .social-row a {
+    padding: 0.7rem 1.4rem; border-radius: 50px;
+    border: 1px solid rgba(167,139,250,0.3);
+    background: rgba(167,139,250,0.08);
+    font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+    color: var(--violet-bright);
+    transition: all .3s var(--ease-smooth);
+  }
+  .social-row a:hover {
+    background: rgba(167,139,250,0.2);
+    border-color: rgba(167,139,250,0.6);
+  }
+
+  /* ─── Footer ─── */
+  .footer {
+    text-align: center; padding: 3rem 1.5rem 2rem;
+    border-top: 1px solid rgba(167,139,250,0.2);
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem; color: var(--text-3);
+    font-size: 0.8rem; color: var(--text-3);
   }
-  .footer a { color: var(--gold); }
+  .footer a { color: var(--violet); }
 
-  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.9s var(--ease-smooth), transform 0.9s var(--ease-smooth); }
-  .reveal.in { opacity: 1; transform: none; }
-
-  @media (max-width: 768px) {
-    .nav-links { display: none; }
-    .hero { padding: 5rem 1rem; }
-    .section { padding: 3.5rem 1rem; }
-  }
-  @media (pointer: coarse) {
-    .nav, .graphic-card, .zapdos-card { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  @media (max-width: 600px) {
+    .hero { padding-top: 8rem; }
+    .account-card, .event-card, .champ-card,
+    .rewards-card, .feature-card, .zapdos-card,
+    .contact-card { padding: 1.75rem; }
   }
 </style>
 </head>
 <body>
 
-<div class="planes-bg">
-  <div class="plane"></div><div class="plane"></div><div class="plane"></div>
-  <div class="plane"></div><div class="plane"></div><div class="plane"></div>
-</div>
-<div class="grid-bg"></div>
+<!-- Fighter-jet procedural background -->
+<div class="jet-bg"><canvas id="jetCanvas"></canvas></div>
 
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- ─── NAV ─── -->
 <nav class="nav">
   <a href="index.html" class="brand">
-    <div class="brand-mark">◆</div>
-    D1M
+    <span class="brand-mark">D1M</span>
+    D1M Studios
   </a>
-  <div class="nav-links">
-    <a href="index.html">← Home</a>
-    <a href="brogang.html">BRO GANG</a>
-    <a href="https://d1mstudios-all-apps-hub.oneapp.dev/" target="_blank" rel="noopener">App Hub ↗</a>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="index.html">← Home</a>
+      <a href="https://d1mstudios-all-apps-hub.oneapp.dev" target="_blank" rel="noopener noreferrer">Hub ↗</a>
+      <a href="https://www.instagram.com/zapdos_master/" target="_blank" rel="noopener noreferrer" data-hide-sm>Instagram ↗</a>
+      <a href="#contact" data-hide-sm>Contact</a>
+    </div>
   </div>
 </nav>
 
+<!-- ─── HERO ─── -->
 <section class="hero">
-  <div class="hero-eyebrow">✦ Design with intent</div>
-  <h1 class="hero-title">
-    <span class="word">Make it</span>
-    <span class="word accent">Iconic</span>
-  </h1>
-  <p class="hero-sub">
-    D1M Studios is a <strong>graphic design</strong> and <strong>motion</strong> studio founded by <strong>Darshil</strong>.
-    Every pixel is intentional. Every frame is a statement.
-  </p>
+  <span class="eyebrow">✦ Design with intent</span>
+  <h1>Make it Iconic</h1>
+  <p>D1M Studios is a graphic design and motion studio founded by Darshil. Every pixel is intentional. Every frame is a statement.</p>
   <div class="hero-cta">
-    <a href="https://d1mstudios-all-apps-hub.oneapp.dev/" target="_blank" rel="noopener" class="btn btn-primary">Open App Hub ↗</a>
-    <a href="#zapdos" class="btn btn-ghost">Meet Zapdos ⚡</a>
+    <a class="btn" href="https://d1mstudios-all-apps-hub.oneapp.dev" target="_blank" rel="noopener noreferrer">Explore the apps ↗</a>
+    <a class="btn violet" href="#work">See what we do ↓</a>
   </div>
 </section>
 
-<!-- FEATURED: All D1M Apps Hub -->
-<section class="section" id="apps-hub">
-  <div class="section-head reveal">
-    <div class="section-num">00 — Featured</div>
-    <h2>All D1M Studios Apps</h2>
-  </div>
-  <a href="https://d1mstudios-all-apps-hub.oneapp.dev/" target="_blank" rel="noopener" class="hub-card reveal">
-    <div class="hub-badge">★ Legendary Birds Collection</div>
-    <h3 class="hub-title">ALL APPS OF D1MSTUDIOS</h3>
-    <p class="hub-desc">
-      Every D1M Studios app in one place — Articuno, Zapdos, and Moltres. Built by Darshil, powered by BRO SOFTWARE.
-    </p>
-    <div class="hub-birds">
-      <span class="bird-tag">❄️ Articuno</span>
-      <span class="bird-tag">⚡ Zapdos</span>
-      <span class="bird-tag">🔥 Moltres</span>
-    </div>
-    <span class="hub-cta">Visit Hub ↗</span>
-  </a>
-</section>
-
-<!-- Services -->
+<!-- ─── ACCOUNT / HUB ─── -->
 <section class="section">
-  <div class="section-head reveal">
-    <div class="section-num">01 — Work</div>
-    <h2>What we do</h2>
+  <div class="section-head reveal-up">00 — Hub</div>
+  <h2 class="section-title reveal-up">Welcome to the hub</h2>
+  <div class="account-card reveal-up">
+    <h3>D1MSTUDIOS Account</h3>
+    <p>Sign in or create an account to continue. The official app directory puts every D1M Studios app, game, and community build in one place.</p>
+    <div class="account-grid">
+      <a href="https://d1mstudios-all-apps-hub.oneapp.dev" target="_blank" rel="noopener noreferrer">
+        <div class="k">Already a member?</div>
+        <div class="v">Log in</div>
+      </a>
+      <a href="https://d1mstudios-all-apps-hub.oneapp.dev" target="_blank" rel="noopener noreferrer">
+        <div class="k">New to D1MSTUDIOS?</div>
+        <div class="v">Make account</div>
+      </a>
+    </div>
+    <p class="note">Demo accounts are saved only in this browser on this device. They are not shared across devices and are not a secure, server-backed account system. Avoid using a password you use elsewhere.</p>
+    <a class="btn violet" href="https://d1mstudios-all-apps-hub.oneapp.dev" target="_blank" rel="noopener noreferrer">Explore the apps ↗</a>
   </div>
-  <div class="graphics-grid">
-    <div class="graphic-card reveal">
-      <div class="num">01 / BRANDING</div>
+</section>
+
+<!-- ─── UNITE SHUTDOWN EVENT ─── -->
+<section class="section">
+  <div class="section-head reveal-up">Event — Live</div>
+  <h2 class="section-title reveal-up">UNITE Shutdown Event</h2>
+  <div class="event-card reveal-up">
+    <span class="tag">Live · October 27 — March 23</span>
+    <h3>RIP UNITE 2021–2026</h3>
+    <p>During the event, two songs play in order: the Pokémon theme, followed by the UNITE SHUTDOWN EVENT special song. This event is in respect of Pokémon UNITE, a game which grew hundreds of trainers.</p>
+    <p class="fine">
+      This is a fan-made tribute, not an official announcement that Pokémon UNITE is shutting down. For official game information and news, visit
+      <a href="https://www.pokemon.com/us/pokemon-unite/" target="_blank" rel="noopener noreferrer">Pokémon UNITE on Pokémon.com</a>.
+      Music streams from YouTube. Pokémon UNITE, its logo, and related marks are trademarks of their respective owners.
+      © 2021 Pokémon. © 1995–2021 Nintendo / Creatures Inc. / GAME FREAK inc. All rights reserved.
+      This fan-made event page is not affiliated with or endorsed by the rights holders.
+    </p>
+  </div>
+</section>
+
+<!-- ─── AEOS CROWN ─── -->
+<section class="section">
+  <div class="section-head reveal-up">AEOS CROWN · 2027</div>
+  <h2 class="section-title reveal-up">The champion announcement</h2>
+  <div class="champ-card reveal-up">
+    <span class="tag">Coming soon</span>
+    <h3>Winner will be celebrated here</h3>
+    <p>Winner details will be added after the official announcement. The champion will be celebrated here once officially announced.</p>
+  </div>
+</section>
+
+<!-- ─── REWARDS ─── -->
+<section class="section">
+  <div class="section-head reveal-up">The Collection</div>
+  <h2 class="section-title reveal-up">Apps &amp; community</h2>
+  <div class="rewards-card reveal-up">
+    <h3>UNITE AI Rewards</h3>
+    <p>Earn UNITE COINS by searching with UNITE AI. Convert them into D COINS for Special Commands, or save them for permanent UNITE AI access.</p>
+    <div class="wallet">
+      <span>0 D COINS</span>
+      <span>0 UNITE COINS</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FEATURED APPS ─── -->
+<section class="section">
+  <div class="section-head reveal-up">01 — Featured</div>
+  <h2 class="section-title reveal-up">All D1M Studios Apps</h2>
+  <div class="feature-card reveal-up">
+    <span class="tag">★ Legendary Birds Collection</span>
+    <h3>ALL APPS OF D1MSTUDIOS</h3>
+    <p>Every D1M Studios app in one place — Articuno, Zapdos, and Moltres. Built by Darshil.</p>
+    <div class="feature-pills">
+      <span>❄️ Articuno</span>
+      <span>⚡ Zapdos</span>
+      <span>🔥 Moltres</span>
+    </div>
+    <a class="btn" href="https://d1mstudios-all-apps-hub.oneapp.dev" target="_blank" rel="noopener noreferrer">Visit Hub ↗</a>
+  </div>
+</section>
+
+<!-- ─── ZAPDOS AI ─── -->
+<section class="section">
+  <div class="zapdos-card reveal-up">
+    <span class="status">Online · Research assistant</span>
+    <h3>Zapdos AI ⚡</h3>
+    <p>A research assistant that searches public web sources and answers with linked citations — so you can check the source, every time.</p>
+    <!-- ▼ Replace # with the Zapdos AI live URL ▼ -->
+    <a class="btn violet" href="#" target="_blank" rel="noopener noreferrer">Open Zapdos AI →</a>
+  </div>
+</section>
+
+<!-- ─── SERVICES ─── -->
+<section class="section" id="work">
+  <div class="section-head reveal-up">02 — Work</div>
+  <h2 class="section-title reveal-up">What we do</h2>
+  <div class="services">
+    <div class="service reveal-up">
+      <div class="service-num">01 / BRANDING</div>
       <h3>Identity systems</h3>
       <p>Logos, type systems, color, and rules that scale from favicon to billboard.</p>
     </div>
-    <div class="graphic-card reveal">
-      <div class="num">02 / MOTION</div>
+    <div class="service reveal-up">
+      <div class="service-num">02 / MOTION</div>
       <h3>Motion design</h3>
       <p>Cinematic intros, UI micro-interactions, and loops that feel alive.</p>
     </div>
-    <div class="graphic-card reveal">
-      <div class="num">03 / 3D</div>
-      <h3>3D & renders</h3>
+    <div class="service reveal-up">
+      <div class="service-num">03 / 3D</div>
+      <h3>3D &amp; renders</h3>
       <p>Product renders, abstract visuals, and environments built from scratch.</p>
     </div>
-    <div class="graphic-card reveal">
-      <div class="num">04 / UI</div>
+    <div class="service reveal-up">
+      <div class="service-num">04 / UI</div>
       <h3>Interface design</h3>
       <p>Clean, usable interfaces with personality — dark mode first.</p>
     </div>
-    <div class="graphic-card reveal">
-      <div class="num">05 / ILLUSTRATION</div>
+    <div class="service reveal-up">
+      <div class="service-num">05 / ILLUSTRATION</div>
       <h3>Custom illustration</h3>
       <p>One-off artwork and mascots built to fit a brand's voice.</p>
     </div>
-    <div class="graphic-card reveal">
-      <div class="num">06 / WEB</div>
+    <div class="service reveal-up">
+      <div class="service-num">06 / WEB</div>
       <h3>Web development</h3>
       <p>Fast, static, and shipped. From concept to Cloudflare Pages in days.</p>
     </div>
   </div>
 </section>
 
-<!-- Zapdos AI -->
-<section class="zapdos-section" id="zapdos">
-  <div class="zapdos-card reveal">
-    <div>
-      <div class="zapdos-badge"><span class="live-dot"></span>Online · Research assistant</div>
-      <h2 class="zapdos-title"><span class="bolt">Zapdos AI</span> ⚡</h2>
-      <p class="zapdos-desc">
-        Built by <strong>BRO SOFTWARE × D1M Studios</strong>. A research assistant that searches public web sources and answers with linked citations — so you can check the source, every time.
-      </p>
-      <div class="zapdos-meta">
-        <span>⚡ Powered by BRO SOFTWARE</span>
-        <span>🔍 Public web search</span>
-        <span>🔗 Linked sources</span>
-      </div>
-      <a href="https://d1mstudios-brosoftware-join.oneapp.dev/" target="_blank" rel="noopener" class="btn btn-primary">Open Zapdos AI →</a>
-    </div>
-    <div>
-      <div class="chat-window">
-        <div class="chat-header">
-          <div class="chat-dots">
-            <span class="chat-dot r"></span>
-            <span class="chat-dot y"></span>
-            <span class="chat-dot g"></span>
-          </div>
-          <span class="chat-title">zapdos-ai · online</span>
-        </div>
-        <div class="chat-body">
-          <div class="chat-msg bot">Hi, I am <strong>ZAPDOS AI</strong> ⚡ How can I help you today?</div>
-          <div class="chat-msg user">What can you do?</div>
-          <div class="chat-msg bot">I search public web sources and answer with linked citations. Check the source before trusting any claim — accuracy matters.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Contact -->
-<section class="contact-section" id="contact">
-  <div class="contact-card reveal">
-    <h2>Get in touch</h2>
+<!-- ─── CONTACT ─── -->
+<section class="section" id="contact">
+  <div class="contact-card reveal-up">
+    <h3>Get in touch</h3>
     <p>Reach Darshil directly for projects, collabs, or anything design.</p>
-    <a href="mailto:CharmenderCharmender6@gmail.com" class="contact-email">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;flex-shrink:0;">
-        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-        <polyline points="22,6 12,13 2,6"/>
-      </svg>
-      CharmenderCharmender6@gmail.com
-    </a>
+    <a class="mail" href="mailto:Charmender6@gmail.com">Charmender6@gmail.com</a>
+    <div class="social-row">
+      <a href="https://d1mstudios-all-apps-hub.oneapp.dev" target="_blank" rel="noopener noreferrer">D1M Hub ↗</a>
+      <a href="https://www.instagram.com/zapdos_master/" target="_blank" rel="noopener noreferrer">Zapdos Master on Instagram ↗</a>
+    </div>
   </div>
 </section>
 
+<!-- ─── FOOTER ─── -->
 <div class="footer">
   © <span id="year"></span> D1M Studios · Founded by Darshil
   <br><br>
-  <a href="index.html">← Back to home</a> · <a href="brogang.html">Visit BRO GANG →</a>
+  <a href="index.html">← Back to home</a>
+  · <a href="https://d1mstudios-all-apps-hub.oneapp.dev" target="_blank" rel="noopener noreferrer">All apps hub</a>
+  · <a href="https://www.instagram.com/zapdos_master/" target="_blank" rel="noopener noreferrer">Instagram</a>
 </div>
 
 <script>
-'use strict';
-document.getElementById('year').textContent = new Date().getFullYear();
+  'use strict';
+  document.getElementById('year').textContent = new Date().getFullYear();
 
-var io = new IntersectionObserver(function (entries) {
-  entries.forEach(function (e) {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  });
-}, { threshold: 0.1 });
-document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  var isTouch = window.matchMedia('(pointer: coarse)').matches;
 
-window.addEventListener('load', function () {
-  document.querySelectorAll('.reveal').forEach(function (el) {
-    var rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight) el.classList.add('in');
-  });
-});
+  /* ─── Cursor trail ─── */
+  if (!isTouch) {
+    var trail = document.getElementById('cursorTrail');
+    var tx = 0, ty = 0, trailX = 0, trailY = 0, trailRaf = null;
+    document.addEventListener('mousemove', function (e) {
+      tx = e.clientX; ty = e.clientY;
+      trail.style.opacity = '1';
+      if (trailRaf === null) trailRaf = requestAnimationFrame(trailStep);
+    });
+    function trailStep() {
+      trailX += (tx - trailX) * 0.15;
+      trailY += (ty - trailY) * 0.15;
+      trail.style.transform = 'translate(' + trailX + 'px,' + trailY + 'px) translate(-50%,-50%)';
+      if (Math.abs(tx - trailX) > 0.5 || Math.abs(ty - trailY) > 0.5) {
+        trailRaf = requestAnimationFrame(trailStep);
+      } else { trailRaf = null; }
+    }
+    document.addEventListener('mouseleave', function () { trail.style.opacity = '0'; });
+  }
+
+  /* ─── Reveal on scroll (IntersectionObserver) ─── */
+  var revealEls = document.querySelectorAll('.reveal-up');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.05 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ─── Fighter-jet procedural background ─── */
+  (function fighterJets(){
+    var c = document.getElementById('jetCanvas');
+    if (!c) return;
+    var ctx = c.getContext('2d');
+    var DPR = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 0, H = 0;
+
+    function resize(){
+      W = c.clientWidth; H = c.clientHeight;
+      c.width = W * DPR; c.height = H * DPR;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    resize(); window.addEventListener('resize', resize);
+
+    /* anime-style speed lines */
+    var lines = [];
+    for (var i = 0; i < 60; i++){
+      lines.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        len: 40 + Math.random() * 160,
+        spd: 0.4 + Math.random() * 1.6,
+        a: 0.04 + Math.random() * 0.12
+      });
+    }
+
+    /* jet silhouette drawn in code (no image, no API) */
+    function drawJet(x, y, s, flip){
+      ctx.save();
+      ctx.translate(x, y);
+      if (flip) ctx.scale(-s, s); else ctx.scale(s, s);
+      ctx.beginPath();
+      ctx.moveTo(22, 0);
+      ctx.lineTo(6, 3);
+      ctx.lineTo(2, 10);
+      ctx.lineTo(-2, 3);
+      ctx.lineTo(-18, 4);
+      ctx.lineTo(-22, 0);
+      ctx.lineTo(-18, -4);
+      ctx.lineTo(-2, -3);
+      ctx.lineTo(2, -10);
+      ctx.lineTo(6, -3);
+      ctx.closePath();
+      ctx.restore();
+    }
+
+    var jets = [
+      { x: -200, y: 0.30, s: 1.1, spd: 1.2, flip: false },
+      { x: -400, y: 0.62, s: 0.7, spd: 1.6, flip: false },
+      { x: -700, y: 0.80, s: 0.5, spd: 0.9, flip: false }
+    ];
+
+    function frame(){
+      ctx.clearRect(0, 0, W, H);
+
+      /* horizon glow — anime vibe */
+      var g = ctx.createLinearGradient(0, H * 0.7, 0, H);
+      g.addColorStop(0, 'rgba(124,58,237,0)');
+      g.addColorStop(1, 'rgba(232,121,249,0.10)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, H * 0.7, W, H * 0.3);
+
+      /* speed lines */
+      for (var k = 0; k < lines.length; k++){
+        var L = lines[k];
+        L.x += L.spd;
+        if (L.x > W + L.len){
+          L.x = -L.len; L.y = Math.random() * H;
+        }
+        ctx.strokeStyle = 'rgba(196,181,253,' + L.a + ')';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(L.x, L.y);
+        ctx.lineTo(L.x + L.len, L.y);
+        ctx.stroke();
+      }
+
+      /* jets + contrails */
+      for (var j = 0; j < jets.length; j++){
+        var J = jets[j];
+        J.x += J.spd;
+        if (J.x > W + 400){
+          J.x = -400 - Math.random() * 600;
+          J.y = 0.2 + Math.random() * 0.6;
+        }
+        var yPx = H * J.y;
+
+        var tr = ctx.createLinearGradient(J.x - 260, yPx, J.x - 40, yPx);
+        tr.addColorStop(0, 'rgba(167,139,250,0)');
+        tr.addColorStop(1, 'rgba(232,121,249,0.35)');
+        ctx.strokeStyle = tr;
+        ctx.lineWidth = 2 * J.s;
+        ctx.beginPath();
+        ctx.moveTo(J.x - 260, yPx);
+        ctx.lineTo(J.x - 40, yPx);
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(255,255,255,' + (0.55 * J.s) + ')';
+        drawJet(J.x, yPx, 14 * J.s, J.flip);
+        ctx.fill();
+      }
+
+      requestAnimationFrame(frame);
+    }
+    frame();
+  })();
 </script>
 </body>
 </html>
