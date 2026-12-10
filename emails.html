@@ -35,7 +35,6 @@
     font-family: 'Inter', system-ui, sans-serif; line-height: 1.6;
     min-height: 100vh; overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
-    display: flex; flex-direction: column;
     position: relative;
   }
   ::selection { background: rgba(167,139,250,0.3); color: #fff; }
@@ -69,7 +68,7 @@
 
   /* Nav */
   .nav {
-    position: sticky; top: 0; left: 0; right: 0; z-index: 1000;
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
     display: flex; align-items: center; justify-content: space-between;
     padding: 0.85rem clamp(1rem, 4vw, 2.5rem);
     background: rgba(10, 10, 10, 0.85);
@@ -94,11 +93,41 @@
     .nav-links a.hide-mobile { display: none; }
   }
 
-  .wrap { max-width: 900px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); width: 100%; }
-  main { flex: 1; position: relative; z-index: 2; }
+  /* ============================================================
+     HORIZONTAL SCROLL LAYOUT
+     ============================================================ */
 
-  /* Hero */
-  .hero { padding: clamp(3.5rem, 9vh, 6rem) 0 clamp(2rem, 5vh, 3rem); text-align: center; }
+  /* The outer track is tall enough to allow vertical scrolling.
+     The inner panel is sticky and translates horizontally. */
+  .h-scroll-track {
+    position: relative;
+    height: 400vh; /* 4 screens of scroll for the horizontal journey */
+  }
+
+  .h-scroll-panel {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+
+  .h-scroll-inner {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    padding: 0 clamp(2rem, 8vw, 8rem);
+    will-change: transform;
+    /* width is set by JS based on content */
+  }
+
+  /* Intro card (first panel) */
+  .h-intro {
+    flex-shrink: 0;
+    width: clamp(280px, 40vw, 480px);
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+  }
   .hero-eyebrow {
     display: inline-flex; align-items: center; gap: .4rem;
     font-family: 'JetBrains Mono', monospace; font-size: .62rem;
@@ -109,10 +138,9 @@
   }
   .hero-eyebrow .brand-dot { width: 5px; height: 5px; }
   .hero-title {
-    font-size: clamp(2.2rem, 8vw, 4.5rem);
-    font-weight: 900; line-height: 1; letter-spacing: -0.04em;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 900; line-height: 0.95; letter-spacing: -0.04em;
     text-shadow: 0 10px 40px rgba(0,0,0,0.5);
-    width: 100%;
   }
   .hero-title .line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
   .hero-title .word {
@@ -137,34 +165,40 @@
   }
   @keyframes sheen { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
   .hero-sub {
-    margin-top: 1.25rem; max-width: 55ch; margin-inline: auto;
-    font-size: clamp(0.9rem, 3vw, 1.05rem); color: var(--text-2); line-height: 1.65;
-    padding: 0 0.5rem;
+    margin-top: 1.25rem; max-width: 40ch;
+    font-size: clamp(0.9rem, 2vw, 1.05rem); color: var(--text-2); line-height: 1.65;
   }
   .hero-sub strong { color: #fff; font-weight: 600; }
 
-  /* Section head */
-  .section-head { margin-bottom: 1.5rem; }
-  .section-num {
-    font-family: 'JetBrains Mono', monospace; font-size: .68rem; color: var(--text-3);
-    letter-spacing: .12em; text-transform: uppercase; margin-bottom: 0.4rem; display: block;
+  .scroll-hint {
+    margin-top: 2rem;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: hintPulse 2s ease-in-out infinite;
   }
-  .section-head h2 {
-    font-size: clamp(1.4rem, 5vw, 2rem); font-weight: 800;
-    letter-spacing: -0.03em; line-height: 1.15;
+  .scroll-hint .arrow {
+    display: inline-block;
+    animation: arrowSlide 1.5s ease-in-out infinite;
   }
+  @keyframes hintPulse { 0%,100%{opacity:0.6} 50%{opacity:1} }
+  @keyframes arrowSlide { 0%,100%{transform:translateX(0)} 50%{transform:translateX(6px)} }
 
-  /* Email cards */
-  .email-list { display: flex; flex-direction: column; gap: 0.9rem; }
-
+  /* Email cards in horizontal layout */
   .email-card {
-    display: flex; align-items: center; gap: 1rem;
-    padding: 1.1rem 1.25rem; border-radius: 14px;
+    flex-shrink: 0;
+    width: clamp(300px, 32vw, 380px);
+    min-height: 280px;
+    display: flex; flex-direction: column; gap: 1rem;
+    padding: 1.5rem;
+    border-radius: 18px;
     background: var(--glass-tint); border: 1px solid var(--glass-border);
     box-shadow: inset 0 1px 0 var(--glass-edge-light), inset 0 -2px 4px var(--glass-edge-dark), 0 8px 24px rgba(0,0,0,0.4);
     transition: all 0.3s var(--ease-smooth);
     position: relative; overflow: hidden;
-    flex-wrap: wrap;
     --gx: 50%; --gy: 50%;
   }
   .email-card::before {
@@ -177,30 +211,35 @@
   .email-card:hover {
     background: var(--glass-tint-hover);
     border-color: rgba(167,139,250,0.4);
-    transform: translateY(-2px);
+    transform: translateY(-4px);
   }
   .email-icon {
-    width: 44px; height: 44px; flex-shrink: 0; border-radius: 10px;
+    width: 48px; height: 48px; flex-shrink: 0; border-radius: 12px;
     background: linear-gradient(135deg, rgba(167,139,250,0.2), rgba(96,165,250,0.2));
     border: 1px solid rgba(167,139,250,0.35);
     display: flex; align-items: center; justify-content: center;
     position: relative; z-index: 1;
   }
-  .email-icon svg { width: 20px; height: 20px; fill: #fff; }
-  .email-body { flex: 1; min-width: 0; position: relative; z-index: 1; }
+  .email-icon svg { width: 22px; height: 22px; fill: #fff; }
+  .email-body { flex: 1; min-width: 0; position: relative; z-index: 1; display: flex; flex-direction: column; gap: 0.4rem; }
   .email-label {
     font-family: 'JetBrains Mono', monospace; font-size: 0.62rem;
     text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-3);
-    margin-bottom: 0.2rem;
   }
   .email-address {
-    font-size: clamp(0.85rem, 2.5vw, 1rem);
-    font-weight: 600; color: #fff; word-break: break-all;
+    font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+    font-weight: 700; color: #fff; word-break: break-all;
+    line-height: 1.3;
   }
   .email-purpose {
-    font-size: 0.78rem; color: var(--text-2); margin-top: 0.25rem; line-height: 1.5;
+    font-size: 0.8rem; color: var(--text-2); line-height: 1.5;
+    margin-top: 0.25rem;
   }
-  .email-actions { display: flex; gap: 0.5rem; position: relative; z-index: 1; flex-shrink: 0; }
+  .email-actions {
+    display: flex; gap: 0.5rem; position: relative; z-index: 1;
+    margin-top: auto; padding-top: 0.5rem;
+  }
+  .email-actions .btn { flex: 1; }
 
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
@@ -221,17 +260,70 @@
     background: rgba(74,222,128,0.15); border-color: rgba(74,222,128,0.5); color: var(--ok);
   }
 
-  /* Note box */
-  .note {
-    margin-top: 2rem; padding: 1.1rem 1.25rem;
+  /* Outro card (last panel) */
+  .h-outro {
+    flex-shrink: 0;
+    width: clamp(280px, 40vw, 480px);
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .h-outro .note {
+    padding: 1.1rem 1.25rem;
     background: rgba(251,191,36,0.06);
     border: 1px solid rgba(251,191,36,0.25);
     border-radius: 12px;
     font-size: 0.82rem; color: var(--text-2); line-height: 1.6;
     display: flex; gap: 0.75rem; align-items: flex-start;
   }
-  .note .emoji { font-size: 1.1rem; flex-shrink: 0; }
-  .note strong { color: #fff; font-weight: 600; }
+  .h-outro .note .emoji { font-size: 1.1rem; flex-shrink: 0; }
+  .h-outro .note strong { color: #fff; font-weight: 600; }
+  .h-outro h2 {
+    font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800;
+    letter-spacing: -0.03em; line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+  .h-outro .section-num {
+    font-family: 'JetBrains Mono', monospace; font-size: .68rem; color: var(--text-3);
+    letter-spacing: .12em; text-transform: uppercase; margin-bottom: 0.4rem; display: block;
+  }
+
+  /* Progress indicator for horizontal scroll */
+  .h-progress {
+    position: fixed;
+    bottom: clamp(1rem, 3vh, 2rem);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem;
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-2);
+    letter-spacing: 0.05em;
+  }
+  .h-progress-bar {
+    width: 80px; height: 2px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .h-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    width: 0%;
+    transition: width 0.1s linear;
+    box-shadow: 0 0 8px var(--accent);
+  }
+  @media (pointer: coarse), (max-width: 768px) {
+    .h-progress { display: none; }
+  }
 
   /* Footer */
   .footer {
@@ -239,10 +331,11 @@
     padding: 1.5rem clamp(1rem, 4vw, 2.5rem);
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
     font-family: 'JetBrains Mono', monospace; font-size: .7rem; color: var(--text-3);
-    gap: 0.5rem; margin-top: 4rem; position: relative; z-index: 2;
+    gap: 0.5rem; position: relative; z-index: 2;
+    background: var(--bg);
   }
   .footer a { color: #fff; text-decoration: underline; }
-  .footer-inner { max-width: 900px; margin: 0 auto; width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; }
 
   /* Toast */
   .toast {
@@ -255,128 +348,48 @@
   }
   .toast.show { transform: translate(-50%, 0); }
 
-  @media (max-width: 768px) {
-    .email-card { padding: 1rem; }
-    .email-actions { width: 100%; }
-    .email-actions .btn { flex: 1; }
-    .email-icon { width: 38px; height: 38px; }
-    .email-icon svg { width: 18px; height: 18px; }
-    .footer { margin-top: 2rem; }
+  /* ============================================================
+     MOBILE FALLBACK — vertical stack
+     ============================================================ */
+  @media (max-width: 900px), (pointer: coarse) {
+    .h-scroll-track { height: auto; }
+    .h-scroll-panel {
+      position: relative;
+      height: auto;
+      overflow: visible;
+      display: block;
+      padding: 6rem 0 3rem;
+    }
+    .h-scroll-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1rem;
+      padding: 0 clamp(1rem, 4vw, 2rem);
+      transform: none !important;
+      width: 100% !important;
+    }
+    .h-intro, .h-outro, .email-card {
+      width: 100%;
+      min-height: auto;
+    }
+    .h-intro { padding: 0; margin-bottom: 1.5rem; }
+    .h-outro { padding: 0; margin-top: 2rem; }
+    .hero-title { font-size: clamp(2.2rem, 8vw, 3.5rem); }
+    .scroll-hint { display: none; }
+    .email-card { transform: none !important; }
+    .email-card:hover { transform: none; }
   }
   @media (pointer: coarse) {
-    .email-card, .btn, .nav { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+    .email-card, .btn, .nav, .h-progress {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
     .nav { background: rgba(10, 10, 10, 0.95); }
-  }
-
-  /* ============================================================
-     GRIFLAN-INSPIRED EXPERIMENTAL TOUCH
-     ============================================================ */
-
-  /* 1. Rotating wordmark in the header */
-  .hero-title .rotating-word {
-    display: inline-block;
-    animation: rotateIn 0.8s var(--ease-smooth) forwards;
-  }
-  @keyframes rotateIn {
-    from { transform: rotate(-10deg) translateY(20px); opacity: 0; }
-    to { transform: rotate(0) translateY(0); opacity: 1; }
-  }
-
-  /* 2. Oversized, overlapping background type */
-  .big-bg-type {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-family: 'Inter', sans-serif;
-    font-weight: 900;
-    font-size: clamp(20vw, 30vw, 40vw);
-    line-height: 0.8;
-    letter-spacing: -0.06em;
-    color: rgba(255, 255, 255, 0.02);
-    pointer-events: none;
-    z-index: -1;
-    text-align: center;
-    white-space: nowrap;
-    user-select: none;
-  }
-
-  /* 3. Staggered, "floating" card entrance */
-  .email-card {
-    opacity: 0;
-    transform: translateY(30px);
-    animation: cardFloatIn 0.7s var(--ease-smooth) forwards;
-  }
-  .email-card:nth-child(1) { animation-delay: 0.1s; }
-  .email-card:nth-child(2) { animation-delay: 0.2s; }
-  .email-card:nth-child(3) { animation-delay: 0.3s; }
-  .email-card:nth-child(4) { animation-delay: 0.4s; }
-  .email-card:nth-child(5) { animation-delay: 0.5s; }
-  .email-card:nth-child(6) { animation-delay: 0.6s; }
-  .email-card:nth-child(7) { animation-delay: 0.7s; }
-
-  @keyframes cardFloatIn {
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* 4. "Griflan-style" large, expanding link on hover for emails */
-  .email-address {
-    position: relative;
-    display: inline-block;
-    transition: letter-spacing 0.3s var(--ease-smooth);
-  }
-  .email-card:hover .email-address {
-    letter-spacing: 0.02em;
-  }
-  .email-address::after {
-    content: '';
-    position: absolute;
-    left: 0; bottom: -2px;
-    width: 100%; height: 1px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 0.4s var(--ease-smooth);
-  }
-  .email-card:hover .email-address::after {
-    transform: scaleX(1);
-    transform-origin: left;
-  }
-
-  /* 5. Subtle parallax on the ambient orbs based on mouse */
-  @media (hover: hover) and (pointer: fine) {
-    body::before, body::after {
-      transition: transform 0.5s ease-out;
-    }
-  }
-
-  /* 6. Custom cursor "dot" (desktop only) */
-  @media (hover: hover) and (pointer: fine) {
-    .cursor-dot {
-      position: fixed;
-      width: 8px; height: 8px;
-      background: var(--accent);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9999;
-      mix-blend-mode: difference;
-      transition: transform 0.1s ease-out, width 0.2s, height 0.2s;
-      transform: translate(-50%, -50%);
-    }
-    .cursor-dot.hovering {
-      width: 24px; height: 24px;
-      background: var(--accent-2);
-    }
   }
 </style>
 </head>
 <body>
-
-<!-- Oversized background type -->
-<div class="big-bg-type" aria-hidden="true">MAIL</div>
-
-<!-- Custom cursor (desktop only) -->
-<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
 
 <nav class="nav">
   <a href="index.html" class="brand"><span class="brand-dot"></span>Aditya</a>
@@ -389,25 +402,33 @@
   </div>
 </nav>
 
-<main>
-  <header class="hero wrap">
-    <div class="hero-eyebrow"><span class="brand-dot"></span> Verified contact channels</div>
-    <h1 class="hero-title" id="heroTitle">
-      <span class="line"><span class="word">My</span></span>
-      <span class="line"><span class="word accent">Emails</span></span>
-    </h1>
-    <p class="hero-sub">
-      Official email addresses to reach me. <strong>Only these are real</strong> — anything else is not from me.
-    </p>
-  </header>
+<!-- Horizontal scroll progress indicator (desktop) -->
+<div class="h-progress" aria-hidden="true">
+  <span>Scroll</span>
+  <div class="h-progress-bar"><div class="h-progress-fill" id="hProgressFill"></div></div>
+</div>
 
-  <section class="wrap" style="padding-bottom: 2rem;" id="emails">
-    <div class="section-head">
-      <span class="section-num">01 — Direct channels</span>
-      <h2>Reach me directly</h2>
-    </div>
+<!-- ============================================================
+     HORIZONTAL SCROLL SECTION
+     ============================================================ -->
+<section class="h-scroll-track" id="hScrollTrack">
+  <div class="h-scroll-panel">
+    <div class="h-scroll-inner" id="hScrollInner">
 
-    <div class="email-list">
+      <!-- Intro panel -->
+      <div class="h-intro">
+        <div class="hero-eyebrow"><span class="brand-dot"></span> Verified contact channels</div>
+        <h1 class="hero-title" id="heroTitle">
+          <span class="line"><span class="word">My</span></span>
+          <span class="line"><span class="word accent">Emails</span></span>
+        </h1>
+        <p class="hero-sub">
+          Official email addresses to reach me. <strong>Only these are real</strong> — anything else is not from me.
+        </p>
+        <div class="scroll-hint">
+          Scroll to explore <span class="arrow">→</span>
+        </div>
+      </div>
 
       <!-- Primary -->
       <div class="email-card">
@@ -521,16 +542,21 @@
         </div>
       </div>
 
-    </div>
-
-    <div class="note">
-      <span class="emoji">⚠️</span>
-      <div>
-        <strong>Verify before you trust.</strong> I will never email you from any address other than the ones listed above. If you receive something suspicious claiming to be me, forward it to <strong>chairmanaditya@brogang.jo3.org</strong>.
+      <!-- Outro panel -->
+      <div class="h-outro">
+        <span class="section-num">02 — Verify</span>
+        <h2>Trust, but verify.</h2>
+        <div class="note" style="margin-top: 1rem;">
+          <span class="emoji">⚠️</span>
+          <div>
+            <strong>Verify before you trust.</strong> I will never email you from any address other than the ones listed. If you receive something suspicious claiming to be me, forward it to <strong>chairmanaditya@brogang.jo3.org</strong>.
+          </div>
+        </div>
       </div>
+
     </div>
-  </section>
-</main>
+  </div>
+</section>
 
 <div class="footer">
   <div class="footer-inner">
@@ -607,28 +633,97 @@ if (!isTouch) {
       card.style.setProperty('--gy', ((e.clientY - rect.top) / rect.height * 100) + '%');
     });
   });
+}
 
-  /* Parallax for ambient orbs */
-  document.addEventListener('mousemove', function (e) {
-    var x = (e.clientX / window.innerWidth - 0.5) * 20;
-    var y = (e.clientY / window.innerHeight - 0.5) * 20;
-    document.body.style.setProperty('--orb-x', x + 'px');
-    document.body.style.setProperty('--orb-y', y + 'px');
-  });
+/* ============================================================
+   HORIZONTAL SCROLL ENGINE
+   ============================================================ */
+(function initHorizontalScroll() {
+  var track = document.getElementById('hScrollTrack');
+  var panel = track ? track.querySelector('.h-scroll-panel') : null;
+  var inner = document.getElementById('hScrollInner');
+  var progressFill = document.getElementById('hProgressFill');
 
-  /* Custom cursor dot */
-  var cursorDot = document.getElementById('cursorDot');
-  if (cursorDot) {
-    document.addEventListener('mousemove', function (e) {
-      cursorDot.style.left = e.clientX + 'px';
-      cursorDot.style.top = e.clientY + 'px';
-    });
-    document.querySelectorAll('a, button, .email-card').forEach(function (el) {
-      el.addEventListener('mouseenter', function () { cursorDot.classList.add('hovering'); });
-      el.addEventListener('mouseleave', function () { cursorDot.classList.remove('hovering'); });
+  if (!track || !panel || !inner) return;
+
+  // Disable on mobile / touch — CSS already stacks vertically
+  var mq = window.matchMedia('(max-width: 900px), (pointer: coarse)');
+
+  var scrollDistance = 0;
+  var trackHeight = 0;
+  var ticking = false;
+  var enabled = false;
+
+  function measure() {
+    enabled = !mq.matches;
+    if (!enabled) {
+      inner.style.transform = '';
+      if (progressFill) progressFill.style.width = '0%';
+      return;
+    }
+
+    // How far the inner content extends beyond the viewport width
+    var innerWidth = inner.scrollWidth;
+    var viewportWidth = window.innerWidth;
+    var overflowX = Math.max(0, innerWidth - viewportWidth);
+
+    // We want the sticky panel to stay pinned for the duration of the horizontal travel.
+    // Total vertical scroll needed = overflowX (1px vertical ≈ 1px horizontal feels natural).
+    // Add some padding for comfort.
+    trackHeight = overflowX + window.innerHeight;
+    track.style.height = trackHeight + 'px';
+    scrollDistance = overflowX;
+
+    update();
+  }
+
+  function update() {
+    if (!enabled) return;
+
+    var rect = track.getBoundingClientRect();
+    // How far we've scrolled into the track (0 → trackHeight - viewportHeight)
+    var scrolled = -rect.top;
+    var maxScroll = trackHeight - window.innerHeight;
+    var progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrolled / maxScroll)) : 0;
+
+    // Translate the inner content horizontally
+    var x = -progress * scrollDistance;
+    inner.style.transform = 'translate3d(' + x + 'px, 0, 0)';
+
+    // Update progress bar
+    if (progressFill) progressFill.style.width = (progress * 100) + '%';
+  }
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      update();
+      ticking = false;
     });
   }
-}
+
+  // Debounced resize
+  var resizeTimer;
+  function onResize() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(measure, 150);
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onResize);
+  if (mq.addEventListener) mq.addEventListener('change', measure);
+  else if (mq.addListener) mq.addListener(measure);
+
+  // Initial measure after fonts/images settle
+  window.addEventListener('load', measure);
+  measure();
+
+  // Re-measure when fonts load (they can change card widths)
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(measure);
+  }
+})();
 </script>
 </body>
 </html>
