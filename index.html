@@ -266,6 +266,59 @@ dialog:open::backdrop{opacity:1}
 @media(max-width:768px){.nl{display:none}.bg{grid-template-columns:1fr;gap:.75rem}.s12,.s6,.s4{grid-column:span 1}.gs{grid-template-columns:1fr;gap:.75rem}.gs6,.gs12{grid-column:span 1}.sec{padding:2.5rem 0}.sh{margin-bottom:1.25rem}.bi,.cd{padding:1rem;border-radius:14px}.tm{height:100px;font-size:.68rem;padding:.6rem}.sli .pn{min-width:60px;font-size:.65rem}.sli .pu{font-size:.6rem}.ha .btn{flex:1 1 auto;min-width:130px}.foo{flex-direction:column;text-align:center}.wrap{padding:0 1rem}.sh h2{font-size:clamp(1.4rem,5.5vw,2rem)}.ml{font-size:clamp(.95rem,3vw,1.1rem)}}
 @media(max-width:380px){.ht{font-size:clamp(2rem,10vw,2.5rem)}.cl{font-size:.65rem;padding:.4rem .65rem}.cx{font-size:1rem}.btn{font-size:.8rem;padding:.7rem 1.2rem}.brand{font-size:.85rem}.bi,.cd{padding:.85rem}}
 @media(pointer:coarse),(max-width:768px){.bi,.cd,.btn,.gc,.he,.ob,.nav,.sb,.vc{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.abl{transform:none}.nav{background:rgba(10,10,10,.95)}}
+
+/* Mobile layout refinement */
+@media (max-width: 768px) {
+  html { scroll-padding-top: 72px; }
+  body { overflow-x: clip; }
+  .wrap { width: 100%; padding-inline: clamp(1rem, 5vw, 1.4rem); }
+  .hero { min-height: auto; padding-top: clamp(6.5rem, 15vh, 8rem); padding-bottom: 3.5rem; }
+  .he { margin-bottom: 1.25rem; font-size: .6rem; }
+  .ht { font-size: clamp(2.35rem, 11.5vw, 4.8rem); line-height: 1.02; letter-spacing: -.045em; }
+  .ht .line { overflow: visible; }
+  .hs { width: min(100%, 38rem); margin-top: 1rem; padding-inline: 0; font-size: clamp(.95rem, 3.8vw, 1.05rem); line-height: 1.7; }
+  .ha { gap: .65rem; margin-top: 1.5rem; }
+  .ha .btn { flex: 1 1 calc(50% - .65rem); min-width: 0; min-height: 46px; padding: .8rem 1rem; white-space: normal; text-align: center; }
+  .sec { padding-block: clamp(2.75rem, 8vw, 3.75rem); }
+  .sh { margin-bottom: 1.35rem; }
+  .sh h2 { max-width: 100%; font-size: clamp(1.55rem, 7vw, 2.1rem); line-height: 1.12; }
+  .sn { font-size: .62rem; letter-spacing: .09em; }
+  .pj { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+  .cd, .bi { min-width: 0; padding: 1rem; border-radius: 14px; }
+  .cd { gap: .7rem; }
+  .cd h3, .bi h3 { overflow-wrap: anywhere; }
+  .cd p, .bi p, .ml { overflow-wrap: anywhere; }
+  .bg { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+  .s12, .s6, .s4, .gs6, .gs12 { grid-column: 1 / -1; }
+  .gs { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+  .gc { padding: .65rem; }
+  .soc { gap: .45rem; }
+  .sb { white-space: normal; max-width: 100%; overflow-wrap: anywhere; }
+  .tm { max-width: 100%; overflow-x: auto; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .oi, input, textarea, select { max-width: 100%; min-width: 0; font-size: 16px; }
+  .foo { align-items: center; gap: .8rem; padding-block: 1.25rem; }
+  .foo > * { max-width: 100%; overflow-wrap: anywhere; }
+  section[id], main[id] { scroll-margin-top: 72px; }
+}
+@media (max-width: 480px) {
+  .wrap { padding-inline: 1rem; }
+  .hero { padding-top: 6.25rem; padding-bottom: 2.75rem; }
+  .ht { font-size: clamp(2.15rem, 11.8vw, 3.5rem); }
+  .ha { flex-direction: column; align-items: stretch; }
+  .ha .btn { flex: 1 1 auto; width: 100%; max-width: none; }
+  .ml { font-size: .98rem; line-height: 1.65; }
+  .bi, .cd { padding: .95rem; }
+  .md { padding-inline: 1rem; }
+  .md a { width: 100%; max-width: 360px; font-size: 1rem; }
+}
+@media (max-width: 360px) {
+  .wrap { padding-inline: .85rem; }
+  .ht { font-size: 2.05rem; }
+  .sh h2 { font-size: 1.5rem; }
+  .cd, .bi { padding: .85rem; }
+  .btn { padding-inline: .85rem; }
+}
+
 </style>
 </head>
 <body>
