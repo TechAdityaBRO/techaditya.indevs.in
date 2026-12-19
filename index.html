@@ -579,6 +579,16 @@ html.layout-phone .md a{width:100%;max-width:100%}
 .os-playground[data-os="linux"] .os-screen{padding-bottom:4rem}
 @media(max-width:600px){.os-macbar{font-size:.53rem}.os-dock{gap:.2rem}.os-dock button{width:34px;height:36px;font-size:1.1rem}.os-linuxbar{gap:.18rem;padding:.3rem}.os-linuxbar button{padding:.35rem;font-size:.58rem}.os-linuxbar span{font-size:.55rem}}
 
+
+/* Visibility and window-state fixes */
+.os-playground [hidden]{display:none!important}
+.os-window{box-sizing:border-box}
+.os-window.os-maximized{z-index:5}
+.os-playground[data-os="mac"] .os-start{border-radius:16px;background:rgba(247,248,252,.94);color:#20242d;backdrop-filter:blur(22px)}
+.os-playground[data-os="mac"] .os-start-grid button{background:#e8ebf2;color:#20242d}
+.os-playground[data-os="mac"] .os-start-grid button:hover{background:#d9e3f7}
+.os-playground[data-os="mac"] .os-macbar,.os-playground[data-os="linux"] .os-linuxbar{display:flex}
+
 </style>
 </head>
 <body>
@@ -973,6 +983,9 @@ addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()===
  function setMode(mode){
   if(!brands[mode])return;
   root.dataset.os=mode;document.querySelector('#osBrand').textContent=brands[mode];
+  // Reset geometry when changing desktop environments so a dragged/maximized
+  // window cannot remain stranded in the previous desktop's layout.
+  root.querySelectorAll('.os-window').forEach(panel=>{panel.classList.remove('os-maximized');panel.style.width='';panel.style.height='';panel.style.left='';panel.style.top='';panel.style.transform='';});
   root.querySelectorAll('[data-os-mode]').forEach(b=>{const active=b.dataset.osMode===mode;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active));});
   root.querySelectorAll('[data-os-bar]').forEach(el=>{el.hidden=el.dataset.osBar!==mode;});
   start.hidden=true;startBtn.setAttribute('aria-expanded','false');
@@ -1007,6 +1020,8 @@ addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()===
   head.addEventListener('pointermove',e=>{if(!drag)return;panel.style.transform='none';panel.style.left=Math.max(0,Math.min(drag.p.width-panel.offsetWidth,e.clientX-drag.p.left-drag.x))+'px';panel.style.top=Math.max(0,Math.min(drag.p.height-panel.offsetHeight-45,e.clientY-drag.p.top-drag.y))+'px';});
   const stop=()=>drag=null;head.addEventListener('pointerup',stop);head.addEventListener('pointercancel',stop);
  });
+ function updateClock(){const now=new Date();const time=now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});root.querySelectorAll('.os-clock').forEach(el=>el.textContent=time);const mac=root.querySelector('.os-macbar span:last-child');if(mac)mac.textContent='Wi-Fi　🔋　'+time;const linux=root.querySelector('.os-linuxbar span');if(linux)linux.textContent='Workspace 1　　'+time;}
+ updateClock();setInterval(updateClock,30000);
  setMode('windows');
 })();
 </script>
