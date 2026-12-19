@@ -1003,7 +1003,9 @@ addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()===
  startBtn.addEventListener('click',()=>{start.hidden=!start.hidden;startBtn.setAttribute('aria-expanded',String(!start.hidden));});
  root.querySelector('[data-os-start-close]').addEventListener('click',()=>{start.hidden=true;startBtn.setAttribute('aria-expanded','false');});
  root.querySelectorAll('[data-os-close-all]').forEach(b=>b.addEventListener('click',()=>{['files','browser','terminal','settings'].forEach(closeApp);start.hidden=true;startBtn.setAttribute('aria-expanded','false');}));
- const toggleLauncher=()=>{start.hidden=!start.hidden;startBtn.setAttribute('aria-expanded',String(!start.hidden));};\n document.querySelector('#osLinuxMenu').addEventListener('click',toggleLauncher);\n root.querySelectorAll('[data-os-start]').forEach(b=>b.addEventListener('click',toggleLauncher));
+ const toggleLauncher=()=>{start.hidden=!start.hidden;startBtn.setAttribute('aria-expanded',String(!start.hidden));};
+ document.querySelector('#osLinuxMenu').addEventListener('click',toggleLauncher);
+ root.querySelectorAll('[data-os-start]').forEach(b=>b.addEventListener('click',toggleLauncher));
  document.querySelector('#osWallpaper').addEventListener('click',()=>root.classList.toggle('os-light'));
  document.querySelector('#osBrowserForm').addEventListener('submit',e=>{e.preventDefault();const value=document.querySelector('#osAddress').value.trim();document.querySelector('#osBrowserMessage').textContent=value?'Demo navigation requested for '+value+'. External browsing is disabled in this mockup.':'Enter a demo address.';});
  document.querySelector('#osTerminalForm').addEventListener('submit',e=>{e.preventDefault();const input=document.querySelector('#osCommand'),out=document.querySelector('#osTerminalText'),cmd=input.value.trim().toLowerCase();const answers={help:'Available: help, whoami, date, clear',whoami:'guest@aditya-demo',date:new Date().toLocaleString()};if(cmd==='clear')out.innerHTML='AdityaOS [Demo Shell]';else out.innerHTML+='\n&gt; '+cmd+'\n'+(answers[cmd]||'Unknown demo command. Type help.').replace(/&/g,'&amp;').replace(/</g,'&lt;');input.value='';});
