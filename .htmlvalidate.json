@@ -1,0 +1,10 @@
+{
+  "extends": [],
+  "rules": {
+    "doctype-style": "error",
+    "no-dup-attr": "error",
+    "attr-quotes": "error",
+    "void-style": "error",
+    "no-trailing-whitespace": "warn"
+  }
+}
