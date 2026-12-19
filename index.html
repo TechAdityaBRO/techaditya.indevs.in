@@ -503,6 +503,44 @@ html.layout-phone .md a{width:100%;max-width:100%}
 @media(prefers-reduced-motion:reduce){.pc-part{transition:none}}
 
 
+/* Interactive PC monitor wallpapers + motion design */
+.pc-rig{width:100%;display:flex;align-items:flex-end;justify-content:center;gap:clamp(.65rem,2vw,1.2rem);padding:.25rem 0}
+.pc-monitor-wrap{width:58%;min-width:0;display:flex;flex-direction:column;align-items:center}
+.pc-monitor{width:100%;padding:7px 7px 0;border:2px solid #596474;border-bottom:0;border-radius:12px 12px 4px 4px;background:linear-gradient(145deg,#8792a2,#252d3b 35%,#111722);box-shadow:0 14px 28px rgba(0,0,0,.5),0 0 22px rgba(96,165,250,.1);animation:pc-float 5s ease-in-out infinite}
+.pc-monitor-screen{position:relative;isolation:isolate;aspect-ratio:16/10;overflow:hidden;border:1px solid rgba(255,255,255,.22);border-radius:5px 5px 2px 2px;background:radial-gradient(ellipse at 70% 35%,#4da9ff,transparent 38%),radial-gradient(ellipse at 35% 70%,#294acb,transparent 48%),linear-gradient(135deg,#07152e,#123c78 55%,#07142f);transition:background .55s ease}
+.pc-monitor-screen:before{content:"";position:absolute;inset:-50%;z-index:-1;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.14),transparent 35%);animation:pc-sheen 12s linear infinite}
+.pc-monitor-screen:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 50%,rgba(255,255,255,.035) 50%);background-size:100% 4px;opacity:.22}
+.pc-monitor-screen[data-wallpaper="mac"]{background:radial-gradient(ellipse at 70% 28%,#ffb36b,transparent 38%),radial-gradient(ellipse at 40% 75%,#d34d9d,transparent 48%),linear-gradient(135deg,#1c103d,#633568 55%,#142f4d)}
+.pc-monitor-screen[data-wallpaper="ubuntu"]{background:radial-gradient(ellipse at 72% 30%,#ff9a40,transparent 38%),radial-gradient(ellipse at 28% 75%,#a52d70,transparent 48%),linear-gradient(135deg,#210d2b,#63254c 56%,#24152e)}
+.pc-wallpaper-copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.22rem;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.7);z-index:1}
+.pc-wallpaper-copy span,.pc-wallpaper-copy small{font:600 clamp(.34rem,.7vw,.55rem) 'JetBrains Mono',monospace;letter-spacing:.2em;opacity:.8}
+.pc-wallpaper-copy strong{font-size:clamp(.85rem,2vw,1.45rem);letter-spacing:-.04em}
+.pc-wallpaper-orbit{position:absolute;width:55%;aspect-ratio:1;border:1px solid rgba(255,255,255,.2);border-radius:50%;left:22%;top:15%;box-shadow:0 0 35px rgba(255,255,255,.12),inset 0 0 35px rgba(255,255,255,.1);animation:pc-orbit 18s linear infinite}
+.pc-monitor-taskbar{position:absolute;bottom:0;left:0;right:0;height:13px;display:flex;align-items:center;gap:4px;padding:0 5px;background:rgba(9,15,29,.55);backdrop-filter:blur(8px)}
+.pc-monitor-taskbar i{width:5px;height:5px;border-radius:2px;background:rgba(255,255,255,.8)}
+.pc-monitor-taskbar span{margin-left:auto;color:#fff;font:5px 'JetBrains Mono',monospace}
+.pc-monitor-chin{height:13px;display:flex;align-items:center;justify-content:center;color:#aeb8c7;font:500 5px 'JetBrains Mono',monospace;letter-spacing:.14em}
+.pc-monitor-chin i{position:absolute;width:3px;height:3px;border-radius:50%;background:#60a5fa;box-shadow:0 0 7px #60a5fa}
+.pc-monitor-stand{width:19%;height:17px;background:linear-gradient(90deg,#3b4553,#9ba5b2,#303947);clip-path:polygon(32% 0,68% 0,78% 100%,22% 100%)}
+.pc-monitor-foot{width:34%;height:5px;margin-top:-1px;border-radius:50%;background:linear-gradient(#9ca3af,#333c49);box-shadow:0 4px 8px #000}
+.pc-wallpaper-picker{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;margin-top:.5rem}
+.pc-wallpaper-picker button{padding:.3rem .42rem;border:1px solid rgba(255,255,255,.15);border-radius:6px;background:rgba(255,255,255,.06);color:#dbeafe;font-size:clamp(.48rem,.8vw,.6rem)}
+.pc-wallpaper-picker button.is-active{border-color:#a78bfa;background:rgba(167,139,250,.22);color:#fff}
+.pc-case{width:38%;height:clamp(230px,29vw,340px);flex:none;animation:pc-float 6s ease-in-out infinite reverse}
+.pc-part-cooling{animation:pc-fan-glow 3s ease-in-out infinite}
+.pc-power{animation:pc-power-pulse 2s ease-in-out infinite}
+.pc-stage{background-image:radial-gradient(ellipse at 50% 12%,rgba(96,165,250,.09),transparent 55%)}
+.pc-part{will-change:transform}
+.pc-part:hover{animation:pc-part-pop .28s ease-out}
+@keyframes pc-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes pc-sheen{to{transform:rotate(360deg)}}
+@keyframes pc-orbit{to{transform:rotate(360deg)}}
+@keyframes pc-fan-glow{0%,100%{filter:drop-shadow(0 0 2px rgba(96,165,250,.2))}50%{filter:drop-shadow(0 0 9px rgba(167,139,250,.8))}}
+@keyframes pc-power-pulse{0%,100%{box-shadow:0 0 5px #4ade80}50%{box-shadow:0 0 16px #4ade80,0 0 25px rgba(74,222,128,.4)}}
+@keyframes pc-part-pop{50%{transform:translateY(-4px) scale(1.04)}}
+@media(max-width:520px){.pc-rig{gap:.45rem}.pc-monitor-wrap{width:58%}.pc-case{width:40%;height:230px;padding:8px}.pc-case-top{font-size:.42rem}.pc-part{font-size:.48rem}.pc-part-storage{font-size:.4rem}.pc-wallpaper-picker{gap:2px}.pc-wallpaper-picker button{padding:.25rem .28rem}}
+@media(prefers-reduced-motion:reduce){.pc-monitor,.pc-monitor-screen:before,.pc-wallpaper-orbit,.pc-part-cooling,.pc-power{animation:none!important}.pc-monitor-screen{transition:none}}
+
 /* Device selector and laptop illustration */
 .device-switcher{display:flex;gap:.55rem;flex-wrap:wrap;margin:0 0 1rem}
 .device-switcher button{padding:.65rem .95rem;border:1px solid var(--gb);border-radius:10px;background:var(--gt);color:var(--t2);font-size:.76rem;font-weight:700}
@@ -670,7 +708,26 @@ html.layout-phone .md a{width:100%;max-width:100%}
 <div class="device-switcher rv" role="group" aria-label="Choose device"><button type="button" class="is-active" data-device="desktop" aria-pressed="true">🖥️ Desktop PC</button><button type="button" data-device="laptop" aria-pressed="false">💻 My ASUS laptop</button></div>
 <div class="pc-lab rv" id="desktopDevice">
   <div class="pc-stage">
-    <div class="pc-case" aria-label="Interactive desktop PC illustration">
+    <div class="pc-rig">
+      <div class="pc-monitor-wrap">
+        <div class="pc-monitor" aria-label="Desktop monitor showing a selectable operating system wallpaper">
+          <div class="pc-monitor-screen" id="pcMonitorScreen" data-wallpaper="windows">
+            <div class="pc-wallpaper-copy"><span>ADITYA SYSTEM</span><strong id="pcWallpaperName">Windows 11</strong><small>DESKTOP EXPERIENCE</small></div>
+            <div class="pc-wallpaper-orbit" aria-hidden="true"></div>
+            <div class="pc-monitor-taskbar" aria-hidden="true"><i></i><i></i><i></i><span>12:30</span></div>
+          </div>
+          <div class="pc-monitor-chin"><span>ADITYA DISPLAY</span><i></i></div>
+        </div>
+        <div class="pc-monitor-stand"></div>
+        <div class="pc-monitor-foot"></div>
+        <div class="pc-wallpaper-picker" role="group" aria-label="Choose PC monitor wallpaper">
+          <button type="button" data-pc-wallpaper="windows" class="is-active" aria-pressed="true">⊞ Windows</button>
+          <button type="button" data-pc-wallpaper="mac"> macOS</button>
+          <button type="button" data-pc-wallpaper="ubuntu">● Ubuntu</button>
+        </div>
+      </div>
+      <div class="pc-case" aria-label="Interactive desktop PC tower illustration">
+
       <div class="pc-case-top"><span>ADITYA / SYSTEM 01</span><span class="pc-power" aria-hidden="true"></span></div>
       <div class="pc-interior">
         <div class="pc-mobo" aria-hidden="true"></div>
@@ -683,6 +740,8 @@ html.layout-phone .md a{width:100%;max-width:100%}
         <div class="pc-cable pc-cable-one" aria-hidden="true"></div><div class="pc-cable pc-cable-two" aria-hidden="true"></div>
       </div>
       <div class="pc-case-foot" aria-hidden="true"><i></i><i></i></div>
+    
+      </div>
     </div>
     <div class="pc-stage-caption"><span class="pc-live-dot"></span> COMPONENT MAP <span>·</span> SELECT A PART</div>
   </div>
@@ -1024,6 +1083,18 @@ addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()===
     rgb.querySelector('span:last-child').textContent='RGB lighting: '+(off?'Off':'On');
   });
   selectPart('cpu');
+})();
+
+/* Interactive PC monitor wallpaper selector */
+(function(){
+ const screen=document.querySelector('#pcMonitorScreen'),name=document.querySelector('#pcWallpaperName');
+ if(!screen||!name)return;
+ const labels={windows:'Windows 11',mac:'macOS',ubuntu:'Ubuntu'};
+ document.querySelectorAll('[data-pc-wallpaper]').forEach(button=>button.addEventListener('click',()=>{
+  const mode=button.dataset.pcWallpaper;if(!labels[mode])return;
+  screen.dataset.wallpaper=mode;name.textContent=labels[mode];
+  document.querySelectorAll('[data-pc-wallpaper]').forEach(item=>{const active=item===button;item.classList.toggle('is-active',active);item.setAttribute('aria-pressed',String(active));});
+ }));
 })();
 
 /* Hardware device selector */
