@@ -502,6 +502,46 @@ html.layout-phone .md a{width:100%;max-width:100%}
 @media(max-width:380px){.pc-case{height:290px;padding:10px}.pc-part{font-size:.55rem}.pc-info{padding:1rem}}
 @media(prefers-reduced-motion:reduce){.pc-part{transition:none}}
 
+
+/* interactive desktop OS playground */
+.os-playground{margin-top:2rem;border:1px solid var(--gb);border-radius:18px;overflow:hidden;background:#101827;box-shadow:0 24px 70px rgba(0,0,0,.42);color:#f8fafc}
+.os-topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.65rem .9rem;background:#111827;border-bottom:1px solid rgba(255,255,255,.12);font:600 .7rem 'JetBrains Mono',monospace;color:#dbeafe}
+.os-topbar span:last-child{color:#93c5fd}
+.os-screen{position:relative;min-height:390px;overflow:hidden;background:radial-gradient(ellipse at 70% 25%,rgba(56,189,248,.42),transparent 38%),radial-gradient(ellipse at 20% 85%,rgba(129,140,248,.5),transparent 45%),linear-gradient(135deg,#0b2344,#174b73 55%,#182a55);padding:1.2rem 1rem 4.3rem}
+.os-desktop-icons{display:grid;grid-template-columns:repeat(2,76px);gap:1rem;width:max-content}
+.os-icon{display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:.5rem .3rem;border:1px solid transparent;border-radius:9px;color:#fff;font-size:.68rem;text-shadow:0 1px 4px #000;cursor:pointer}
+.os-icon:hover,.os-icon:focus-visible{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3)}
+.os-icon b{font-size:1.55rem;font-weight:500;text-shadow:none}
+.os-window{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min( min(560px, calc(100% - 1.5rem)), 85%);min-height:190px;max-height:78%;overflow:auto;background:rgba(247,249,253,.97);color:#172033;border:1px solid rgba(255,255,255,.7);border-radius:12px;box-shadow:0 18px 60px rgba(0,0,0,.35);z-index:4}
+.os-window[hidden],.os-start[hidden]{display:none}
+.os-window-head{display:flex;align-items:center;justify-content:space-between;padding:.55rem .7rem;background:#e8edf5;border-bottom:1px solid #d5dce8;font-size:.76rem;font-weight:700}
+.os-window-head button{width:30px;height:28px;border-radius:6px;color:#263246}
+.os-window-head button:hover{background:#d5dce8}
+.os-window-body{padding:1rem;font-size:.82rem;line-height:1.6}
+.os-file-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:.7rem}
+.os-file{padding:.8rem .5rem;border:1px solid #dce3ed;border-radius:9px;text-align:center;background:#fff}
+.os-file span{display:block;font-size:1.5rem}
+.os-browserbar{display:flex;gap:.4rem;margin-bottom:.8rem}
+.os-browserbar input{min-width:0;flex:1;border:1px solid #cbd5e1;border-radius:7px;padding:.45rem .6rem;background:#fff;color:#172033}
+.os-browserbar button,.os-action{padding:.45rem .7rem;border-radius:7px;background:#2563eb;color:#fff;font-size:.72rem}
+.os-home{padding:1.2rem;border-radius:10px;background:linear-gradient(135deg,#e0f2fe,#eef2ff);color:#172033}
+.os-home strong{font-size:1.2rem}
+.os-settings-row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.65rem 0;border-bottom:1px solid #e2e8f0}
+.os-start{position:absolute;z-index:6;left:50%;bottom:3.7rem;transform:translateX(-50%);width:min(340px,calc(100% - 1.2rem));padding:1rem;border:1px solid rgba(255,255,255,.5);border-radius:14px;background:rgba(245,248,253,.96);color:#172033;box-shadow:0 16px 48px rgba(0,0,0,.3)}
+.os-start h3{font-size:.95rem;margin-bottom:.7rem}
+.os-start-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem}
+.os-start-grid button{padding:.7rem .25rem;border-radius:8px;background:#e8edf5;color:#172033;font-size:.7rem}
+.os-start-grid button:hover{background:#dbeafe}
+.os-taskbar{position:absolute;z-index:7;bottom:0;left:0;right:0;min-height:48px;display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.4rem .7rem;background:rgba(14,23,40,.82);backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,.18)}
+.os-taskbar button{min-width:38px;height:36px;padding:0 .55rem;border-radius:8px;background:rgba(255,255,255,.1);font-size:1rem}
+.os-taskbar button:hover,.os-taskbar button[aria-pressed="true"]{background:rgba(147,197,253,.28)}
+.os-taskbar .os-clock{margin-left:auto;font: .65rem 'JetBrains Mono',monospace;color:#e2e8f0;white-space:nowrap}
+.os-terminal{padding:.8rem;border-radius:8px;background:#0b1220;color:#86efac;font: .72rem/1.7 'JetBrains Mono',monospace;min-height:100px}
+.os-note{margin:.7rem 0 0;color:#64748b;font-size:.68rem}
+.os-playground.os-light .os-screen{background:radial-gradient(ellipse at 70% 25%,rgba(251,191,36,.35),transparent 38%),linear-gradient(135deg,#4779a8,#9bc5e8)}
+@media(max-width:600px){.os-screen{min-height:360px;padding:1rem .5rem 4rem}.os-desktop-icons{grid-template-columns:repeat(2,66px);gap:.5rem}.os-window{width:calc(100% - 1rem);max-height:76%}.os-taskbar{gap:.2rem}.os-taskbar button{min-width:34px;padding:0 .35rem}.os-taskbar .os-clock{font-size:.56rem}}
+@media(prefers-reduced-motion:reduce){.os-playground *{scroll-behavior:auto!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -579,6 +619,41 @@ html.layout-phone .md a{width:100%;max-width:100%}
   </aside>
 </div>
 </section>
+
+<section class="sec wrap" id="os-playground">
+<div class="sh rv"><div class="sn">03 — OS playground</div><h2 data-sw>A Tiny Windows Desktop</h2></div>
+<p class="pc-intro rv">A playful, browser-based Windows-style desktop mockup. Open apps, use the Start menu, and switch the wallpaper mood. Nothing is installed or changed on your device.</p>
+<div class="os-playground rv" id="osMock">
+  <div class="os-topbar"><span>ADITYA PC · WEB SIMULATOR</span><span>DEMO MODE</span></div>
+  <div class="os-screen" id="osScreen">
+    <div class="os-desktop-icons">
+      <button class="os-icon" data-os-open="files"><b>📁</b>File Explorer</button>
+      <button class="os-icon" data-os-open="browser"><b>🌐</b>Browser</button>
+      <button class="os-icon" data-os-open="terminal"><b>⌨️</b>Terminal</button>
+      <button class="os-icon" data-os-open="settings"><b>⚙️</b>Settings</button>
+    </div>
+    <section class="os-window" id="osWinFiles" aria-label="File Explorer window" hidden>
+      <header class="os-window-head"><span>📁 File Explorer</span><button type="button" data-os-close="files" aria-label="Close File Explorer">✕</button></header>
+      <div class="os-window-body"><p><strong>Home</strong>　›　This PC</p><div class="os-file-grid"><div class="os-file"><span>📂</span>Documents</div><div class="os-file"><span>🖼️</span>Pictures</div><div class="os-file"><span>🎵</span>Music</div><div class="os-file"><span>💾</span>Local Disk (C:)</div></div><p class="os-note">Demo folders only — these are not your real files.</p></div>
+    </section>
+    <section class="os-window" id="osWinBrowser" aria-label="Browser window" hidden>
+      <header class="os-window-head"><span>🌐 Mini Browser</span><button type="button" data-os-close="browser" aria-label="Close Browser">✕</button></header>
+      <div class="os-window-body"><form class="os-browserbar" id="osBrowserForm"><input id="osAddress" aria-label="Demo address" value="https://techaditya.in" autocomplete="off"><button>Go</button></form><div class="os-home"><strong>Welcome to Aditya's PC</strong><p>This is a local mock browser screen, not a full web browser.</p><p id="osBrowserMessage">Try the address bar — it will show a safe demo message.</p></div></div>
+    </section>
+    <section class="os-window" id="osWinTerminal" aria-label="Terminal window" hidden>
+      <header class="os-window-head"><span>⌨️ Terminal</span><button type="button" data-os-close="terminal" aria-label="Close Terminal">✕</button></header>
+      <div class="os-window-body"><div class="os-terminal" id="osTerminalText">AdityaOS [Demo Shell]<br>Type a sample command below.<br>&gt; help<br>Available: help, whoami, date, clear</div><form class="os-browserbar" id="osTerminalForm" style="margin-top:.7rem"><input id="osCommand" aria-label="Demo terminal command" placeholder="Try: whoami" autocomplete="off"><button>Run</button></form><p class="os-note">Commands are simulated in this page; no system commands execute.</p></div>
+    </section>
+    <section class="os-window" id="osWinSettings" aria-label="Settings window" hidden>
+      <header class="os-window-head"><span>⚙️ Settings</span><button type="button" data-os-close="settings" aria-label="Close Settings">✕</button></header>
+      <div class="os-window-body"><strong>Personalization</strong><div class="os-settings-row"><span>Wallpaper mood</span><button class="os-action" id="osWallpaper">Change</button></div><div class="os-settings-row"><span>About this demo</span><span>AdityaOS · Web</span></div><p class="os-note">A fictional desktop interface built for the portfolio.</p></div>
+    </section>
+    <div class="os-start" id="osStart" hidden><h3>Start</h3><div class="os-start-grid"><button data-os-open="files">📁 Files</button><button data-os-open="browser">🌐 Browser</button><button data-os-open="terminal">⌨️ Terminal</button><button data-os-open="settings">⚙️ Settings</button><button data-os-close-all>Close apps</button><button data-os-start-close>Dismiss</button></div></div>
+    <div class="os-taskbar"><button type="button" id="osStartBtn" aria-label="Open Start menu" aria-expanded="false">⊞</button><button type="button" data-os-open="files" aria-label="Open File Explorer">📁</button><button type="button" data-os-open="browser" aria-label="Open Browser">🌐</button><button type="button" data-os-open="terminal" aria-label="Open Terminal">⌨️</button><button type="button" data-os-open="settings" aria-label="Open Settings">⚙️</button><span class="os-clock">12:00 · DEMO</span></div>
+  </div>
+</div>
+</section>
+
 <section class="sec wrap" id="apps">
 <div class="sh rv"><div class="sn">02 — Playground</div><h2 data-sw>OSINT Tools</h2></div>
 <div class="bg">
@@ -842,6 +917,23 @@ addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()===
     rgb.querySelector('span:last-child').textContent='RGB lighting: '+(off?'Off':'On');
   });
   selectPart('cpu');
+})();
+
+/* tiny interactive Windows-style desktop mockup */
+(function(){
+ const root=document.querySelector('#osMock');if(!root)return;
+ const start=document.querySelector('#osStart'),startBtn=document.querySelector('#osStartBtn');
+ const win=name=>document.querySelector('#osWin'+name[0].toUpperCase()+name.slice(1));
+ function openApp(name){const el=win(name);if(!el)return;el.hidden=false;start.hidden=true;startBtn.setAttribute('aria-expanded','false');}
+ function closeApp(name){const el=win(name);if(el)el.hidden=true;}
+ root.querySelectorAll('[data-os-open]').forEach(b=>b.addEventListener('click',()=>openApp(b.dataset.osOpen)));
+ root.querySelectorAll('[data-os-close]').forEach(b=>b.addEventListener('click',()=>closeApp(b.dataset.osClose)));
+ startBtn.addEventListener('click',()=>{start.hidden=!start.hidden;startBtn.setAttribute('aria-expanded',String(!start.hidden));});
+ root.querySelector('[data-os-start-close]').addEventListener('click',()=>{start.hidden=true;startBtn.setAttribute('aria-expanded','false');});
+ root.querySelector('[data-os-close-all]').addEventListener('click',()=>{['files','browser','terminal','settings'].forEach(closeApp);start.hidden=true;startBtn.setAttribute('aria-expanded','false');});
+ document.querySelector('#osWallpaper').addEventListener('click',()=>root.classList.toggle('os-light'));
+ document.querySelector('#osBrowserForm').addEventListener('submit',e=>{e.preventDefault();const value=document.querySelector('#osAddress').value.trim();document.querySelector('#osBrowserMessage').textContent=value?'Demo navigation requested for '+value+'. External browsing is disabled in this mockup.':'Enter a demo address.';});
+ document.querySelector('#osTerminalForm').addEventListener('submit',e=>{e.preventDefault();const input=document.querySelector('#osCommand'),out=document.querySelector('#osTerminalText'),cmd=input.value.trim().toLowerCase();const answers={help:'Available: help, whoami, date, clear',whoami:'guest@aditya-demo',date:new Date().toLocaleString()};if(cmd==='clear')out.innerHTML='AdityaOS [Demo Shell]';else out.innerHTML+='\n&gt; '+cmd+'\n'+(answers[cmd]||'Unknown demo command. Type help.').replace(/&/g,'&amp;').replace(/</g,'&lt;');input.value='';});
 })();
 
 </script>
