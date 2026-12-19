@@ -657,10 +657,17 @@ if (!isTouch) {
   function measure() {
     enabled = !mq.matches;
     if (!enabled) {
+      // Clear the inline desktop height as well as the transform. Otherwise,
+      // rotating/resizing from desktop to mobile leaves a tall empty track.
+      track.style.height = '';
       inner.style.transform = '';
       if (progressFill) progressFill.style.width = '0%';
       return;
     }
+
+    // Re-measure from a clean state when returning to desktop layout.
+    track.style.height = '';
+    inner.style.transform = '';
 
     // How far the inner content extends beyond the viewport width
     var innerWidth = inner.scrollWidth;
