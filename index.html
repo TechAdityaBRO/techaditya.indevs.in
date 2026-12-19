@@ -364,6 +364,111 @@ html.layout-phone .nav #layoutSwitch svg{width:17px;height:17px}
 }
 @media(prefers-reduced-motion:reduce){#layoutSwitch{transition:none}}
 
+
+/* Fit-first responsive layout + custom project artwork */
+html,body{max-width:100%;overflow-x:hidden}
+body{width:100%;min-width:0}
+img,iframe,video,svg{max-width:100%}
+.wrap,.sec,.hero{min-width:0}
+.pj,.vg,.bg,.gs{min-width:0}
+.cd,.bi,.vc,.gc{min-width:0;max-width:100%}
+.project-art{height:clamp(118px,18vw,172px);width:100%;position:relative;z-index:1;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:12px;margin-bottom:.25rem;isolation:isolate}
+.project-art:before{content:"";position:absolute;inset:0;opacity:.85;z-index:-1}
+.project-art:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.12),transparent 38%,rgba(0,0,0,.16));pointer-events:none}
+.art-label{position:absolute;top:12px;left:14px;font:600 .58rem 'JetBrains Mono',monospace;letter-spacing:.14em;color:rgba(255,255,255,.78)}
+.art-orb{position:absolute;width:145px;height:145px;border-radius:50%;right:8%;top:5%;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.9),rgba(167,139,250,.55) 18%,rgba(96,165,250,.12) 58%,transparent 70%);filter:blur(1px);box-shadow:0 0 60px rgba(167,139,250,.22)}
+.art-window{position:absolute;left:12%;right:12%;bottom:14%;height:56%;border:1px solid rgba(255,255,255,.42);border-radius:9px;background:rgba(9,12,24,.68);box-shadow:0 16px 35px rgba(0,0,0,.28);backdrop-filter:blur(8px);padding:13px 12px}
+.art-window i,.art-modal i{display:inline-block;width:5px;height:5px;border-radius:50%;background:#c4b5fd;margin-right:4px}
+.art-window b{display:block;margin-top:12px;font:600 .68rem 'JetBrains Mono',monospace;color:#fff}
+.art-window em{display:block;width:58%;height:5px;margin-top:9px;border-radius:9px;background:linear-gradient(90deg,#a78bfa,#60a5fa)}
+.art-browser{background:linear-gradient(125deg,#10152c,#30205c 58%,#152f54)}
+.art-cli{background:linear-gradient(125deg,#101b26,#143e45 55%,#182d4b)}
+.art-code{position:absolute;left:10%;bottom:18%;width:70%;padding:13px 15px;border:1px solid rgba(94,234,212,.25);border-radius:9px;background:rgba(3,12,18,.72);font:600 .68rem 'JetBrains Mono',monospace;color:#e5fffb;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.art-code b{color:#5eead4;font-size:1rem}.art-code span{display:block;color:#93c5fd;margin-top:7px}.art-code i{display:block;color:rgba(255,255,255,.56);font-style:normal;font-size:.58rem;margin-top:6px}.art-code strong{color:#5eead4}
+.art-search{background:linear-gradient(130deg,#14132c,#3c286e 55%,#122f55)}
+.art-searchbar{position:absolute;left:12%;right:12%;top:43%;height:43px;display:flex;align-items:center;gap:9px;padding:0 13px;border:1px solid rgba(255,255,255,.35);border-radius:30px;background:rgba(8,9,25,.68);color:#c4b5fd;font-size:1.1rem;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.art-searchbar i{font:500 .7rem 'JetBrains Mono',monospace;color:rgba(255,255,255,.7);font-style:normal;flex:1}.art-searchbar b{font-size:.85rem;color:white}
+.art-rings{position:absolute;width:230px;height:230px;border:1px solid rgba(196,181,253,.25);border-radius:50%;right:-7%;top:-55%;box-shadow:0 0 0 22px rgba(196,181,253,.035),0 0 0 48px rgba(96,165,250,.035)}
+.art-hub{background:linear-gradient(130deg,#141c30,#283c67 58%,#292052)}
+.art-tiles{position:absolute;right:12%;bottom:15%;display:grid;grid-template-columns:repeat(2,52px);gap:8px;transform:rotate(-7deg)}
+.art-tiles i{height:48px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:linear-gradient(145deg,rgba(167,139,250,.6),rgba(96,165,250,.16));display:grid;place-items:center;font:600 .65rem 'JetBrains Mono',monospace;color:white;font-style:normal;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.art-zapdos{background:radial-gradient(circle at 65% 48%,#4c2d8e 0,transparent 33%),linear-gradient(125deg,#101323,#252044 55%,#102c4b)}
+.art-core{position:absolute;width:88px;height:88px;right:23%;top:27%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#c4b5fd 8%,#7c3aed 35%,#1d4ed8 72%);box-shadow:0 0 25px rgba(167,139,250,.55),0 0 75px rgba(96,165,250,.28)}
+.art-pulse{position:absolute;width:140px;height:140px;right:16%;top:13%;border:1px solid rgba(196,181,253,.38);border-radius:50%;box-shadow:0 0 0 18px rgba(167,139,250,.06),0 0 0 38px rgba(96,165,250,.05)}
+.art-caption{position:absolute;bottom:14px;left:14px;font:600 .55rem 'JetBrains Mono',monospace;letter-spacing:.13em;color:rgba(255,255,255,.68)}
+.art-dialog{background:linear-gradient(125deg,#171a2b,#35365c 60%,#182d48)}
+.art-modal{position:absolute;left:25%;right:25%;top:27%;height:55%;border:1px solid rgba(255,255,255,.4);border-radius:9px;background:rgba(9,12,24,.8);padding:12px;box-shadow:0 15px 40px rgba(0,0,0,.32)}
+.art-modal b{display:block;margin-top:9px;font-size:.7rem;color:#fff}.art-modal em{display:block;width:42%;height:14px;margin-top:9px;border-radius:5px;background:linear-gradient(90deg,#a78bfa,#60a5fa)}
+@media(max-width:768px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden}
+  .wrap{width:100%;max-width:100%;padding-inline:clamp(14px,4.5vw,20px)}
+  .hero{width:100%;padding-inline:0}
+  .ht{max-width:100%;overflow-wrap:anywhere;font-size:clamp(2.2rem,11vw,4rem)}
+  .hs{max-width:100%;padding-inline:0}
+  .ha{width:100%;display:grid;grid-template-columns:1fr;gap:10px}
+  .ha .btn{width:100%;max-width:100%;min-width:0;min-height:46px;white-space:normal}
+  .pj,.vg,.bg,.gs{grid-template-columns:minmax(0,1fr)!important;gap:12px}
+  .s12,.s6,.s4,.gs6,.gs12{grid-column:1/-1!important}
+  .cd,.bi,.vc,.gc{width:100%;min-width:0}
+  .cd{padding:14px}
+  .project-art{height:clamp(130px,40vw,180px)}
+  .cd h3,.cd p,.bi,.at,.rl,.rv{overflow-wrap:anywhere;word-break:normal}
+  .tm{width:100%;max-width:100%;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+  .oi{width:100%;max-width:100%;min-width:0}
+  .nav{width:100%;min-width:0;padding-inline:14px;gap:8px}
+  .brand{min-width:0;white-space:nowrap}
+  #layoutSwitch{min-height:40px;padding-inline:9px;font-size:.64rem}
+  .md{width:100%;max-width:100%;left:0;right:0;transform:none}
+  .md a{max-width:100%}
+  .soc{display:flex;flex-wrap:wrap}
+  .sb{max-width:100%;min-width:0;overflow-wrap:anywhere}
+  .pt{max-width:100%;overflow-x:auto}
+  .pt table{min-width:520px}
+  .foo{width:100%;min-width:0}
+  section[id],main[id]{scroll-margin-top:76px}
+}
+@media(max-width:390px){
+  .wrap{padding-inline:13px}
+  .hero{padding-top:6.4rem}
+  .ht{font-size:clamp(2rem,10.8vw,2.65rem)}
+  .cd,.bi{padding:12px}
+  .project-art{height:128px}
+  .nav{padding-inline:11px}
+  .brand{font-size:.82rem}
+  #layoutSwitch{width:38px;padding:0;font-size:0;gap:0}
+  #layoutSwitch svg{width:17px;height:17px}
+}
+html.layout-phone body{width:min(100%,430px);margin-inline:auto;overflow-x:hidden}
+html.layout-phone .nav{left:50%;right:auto;width:min(100%,430px);transform:translateX(-50%)}
+html.layout-phone .nav.hidden{transform:translate(-50%,-100%)}
+html.layout-phone .nl{display:none}
+html.layout-phone .nt{display:flex}
+html.layout-phone .wrap{width:100%;max-width:100%;padding-inline:16px}
+html.layout-phone .pj,html.layout-phone .vg,html.layout-phone .bg,html.layout-phone .gs{grid-template-columns:minmax(0,1fr)!important}
+html.layout-phone .s12,html.layout-phone .s6,html.layout-phone .s4,html.layout-phone .gs6,html.layout-phone .gs12{grid-column:1/-1!important}
+html.layout-phone .md{left:50%;right:auto;width:min(100%,430px);transform:translateX(-50%)}
+html.layout-phone .md a{width:100%;max-width:100%}
+@media(max-width:768px){
+  html.layout-desktop body{width:100%;min-width:0;zoom:1}
+  html.layout-desktop .wrap{width:100%;max-width:1100px;padding-inline:clamp(14px,4vw,24px)}
+  html.layout-desktop .nav{width:100%;left:0;right:0;transform:none;padding-inline:14px}
+  html.layout-desktop .nav.hidden{transform:translateY(-100%)}
+  html.layout-desktop .nl{display:none}
+  html.layout-desktop .nt{display:flex}
+  html.layout-desktop .md{display:flex}
+  html.layout-desktop .pj,html.layout-desktop .vg{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html.layout-desktop .bg,html.layout-desktop .gs{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html.layout-desktop .s12,html.layout-desktop .gs12{grid-column:1/-1!important}
+  html.layout-desktop .s6,html.layout-desktop .s4,html.layout-desktop .gs6{grid-column:span 1!important}
+  html.layout-desktop .ha{display:flex;flex-wrap:wrap}
+  html.layout-desktop .ha .btn{width:auto;flex:1 1 44%;min-width:0}
+}
+@media(max-width:520px){
+  html.layout-desktop .pj,html.layout-desktop .vg,html.layout-desktop .bg,html.layout-desktop .gs{grid-template-columns:minmax(0,1fr)!important}
+  html.layout-desktop .s12,html.layout-desktop .s6,html.layout-desktop .s4,html.layout-desktop .gs6,html.layout-desktop .gs12{grid-column:1/-1!important}
+}
+@media(prefers-reduced-motion:reduce){.project-art *{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -400,12 +505,12 @@ html.layout-phone .nav #layoutSwitch svg{width:17px;height:17px}
 <section class="sec wrap" id="work">
 <div class="sh rv"><div class="sn">01 — Selected work</div><h2 data-sw>Things I've built</h2></div>
 <div class="pj">
-<a class="cd rv" href="https://pglove.jo3.org" target="_blank" rel="noopener noreferrer"><span class="cb">Browser</span><h3>PGlove</h3><p>An experimental desktop browser built with Tauri 2 (Rust + WebView2). Lightweight, fast, and unapologetically different.</p><div class="ct"><span class="tg">Rust</span><span class="tg">Tauri</span></div></a>
-<a class="cd rv" data-d="1" href="https://brogangaicli.pages.dev/" target="_blank" rel="noopener noreferrer"><span class="cb">CLI · AI</span><h3>Bro Gang AI CLI</h3><p>A free-forever AI coding agent for the terminal. No API keys, no signup — powered by Llama 3.3 70B on Cloudflare Workers.</p><div class="ct"><span class="tg">TypeScript</span><span class="tg">Llama</span></div></a>
-<a class="cd rv" data-d="2" href="https://nexasearch.pages.dev/" target="_blank" rel="noopener noreferrer"><span class="cb">Search</span><h3>Nexa Search</h3><p>A privacy-first search engine. No ads in results, no tracking pixels, no sold browsing history. Just the signal.</p><div class="ct"><span class="tg">JavaScript</span><span class="tg">Privacy</span></div></a>
-<a class="cd rv" data-d="3" href="https://d1mstudios-all-apps-hub.oneapp.dev/" target="_blank" rel="noopener noreferrer"><span class="cb">D1M Studios</span><h3>D1M Hub</h3><p>The official app directory for D1M Studios. Discover apps, games, and community projects in one place.</p><div class="ct"><span class="tg">Apps</span><span class="tg">Directory</span></div></a>
-<a class="cd rv" href="https://d1mstudios-brosoftware-join.oneapp.dev/" target="_blank" rel="noopener noreferrer"><span class="cb">D1M · AI</span><h3>Zapdos AI</h3><p>Research assistant AI by D1M Studios and BRO SOFTWARE. Searches public web sources to help you find answers.</p><div class="ct"><span class="tg">AI</span><span class="tg">Research</span></div></a>
-<div class="cd rv" id="dialogCard" role="button" tabindex="0" style="cursor:pointer" data-d="2"><span class="cb">Native HTML</span><h3>Native Dialog</h3><p>Click to open a native HTML <code>&lt;dialog&gt;</code> element. Built-in modal functionality without external libraries.</p><div class="ct"><span class="tg">HTML</span><span class="tg">Dialog</span></div></div>
+<a class="cd rv" href="https://pglove.jo3.org"><div class="project-art art-browser" aria-hidden="true"><span class="art-orb"></span><span class="art-label">P G L O V E / 01</span><span class="art-window"><i></i><i></i><i></i><b>pglove://home</b><em></em></span></div> target="_blank" rel="noopener noreferrer"><span class="cb">Browser</span><h3>PGlove</h3><p>An experimental desktop browser built with Tauri 2 (Rust + WebView2). Lightweight, fast, and unapologetically different.</p><div class="ct"><span class="tg">Rust</span><span class="tg">Tauri</span></div></a>
+<a class="cd rv" data-d="1" href="https://brogangaicli.pages.dev/"><div class="project-art art-cli" aria-hidden="true"><span class="art-label">BRO GANG / AI CLI</span><span class="art-code"><b>›</b> build something<span>›</span> <i>AI agent ready</i><strong>▌</strong></span><span class="art-orb"></span></div> target="_blank" rel="noopener noreferrer"><span class="cb">CLI · AI</span><h3>Bro Gang AI CLI</h3><p>A free-forever AI coding agent for the terminal. No API keys, no signup — powered by Llama 3.3 70B on Cloudflare Workers.</p><div class="ct"><span class="tg">TypeScript</span><span class="tg">Llama</span></div></a>
+<a class="cd rv" data-d="2" href="https://nexasearch.pages.dev/"><div class="project-art art-search" aria-hidden="true"><span class="art-label">NEXA / SEARCH</span><span class="art-searchbar">⌕ <i>Find your signal...</i><b>↗</b></span><span class="art-rings"></span></div> target="_blank" rel="noopener noreferrer"><span class="cb">Search</span><h3>Nexa Search</h3><p>A privacy-first search engine. No ads in results, no tracking pixels, no sold browsing history. Just the signal.</p><div class="ct"><span class="tg">JavaScript</span><span class="tg">Privacy</span></div></a>
+<a class="cd rv" data-d="3" href="https://d1mstudios-all-apps-hub.oneapp.dev/"><div class="project-art art-hub" aria-hidden="true"><span class="art-label">D1M STUDIOS / HUB</span><span class="art-tiles"><i>01</i><i>02</i><i>03</i><i>04</i></span><span class="art-orb"></span></div> target="_blank" rel="noopener noreferrer"><span class="cb">D1M Studios</span><h3>D1M Hub</h3><p>The official app directory for D1M Studios. Discover apps, games, and community projects in one place.</p><div class="ct"><span class="tg">Apps</span><span class="tg">Directory</span></div></a>
+<a class="cd rv" href="https://d1mstudios-brosoftware-join.oneapp.dev/"><div class="project-art art-zapdos" aria-hidden="true"><span class="art-label">ZAPDOS / AI RESEARCH</span><span class="art-core"></span><span class="art-pulse"></span><span class="art-caption">ASK · EXPLORE · DISCOVER</span></div> target="_blank" rel="noopener noreferrer"><span class="cb">D1M · AI</span><h3>Zapdos AI</h3><p>Research assistant AI by D1M Studios and BRO SOFTWARE. Searches public web sources to help you find answers.</p><div class="ct"><span class="tg">AI</span><span class="tg">Research</span></div></a>
+<div class="cd rv" id="dialogCard"><div class="project-art art-dialog" aria-hidden="true"><span class="art-label">NATIVE / HTML</span><span class="art-modal"><i></i><i></i><b>Native dialog</b><em></em></span></div> role="button" tabindex="0" style="cursor:pointer" data-d="2"><span class="cb">Native HTML</span><h3>Native Dialog</h3><p>Click to open a native HTML <code>&lt;dialog&gt;</code> element. Built-in modal functionality without external libraries.</p><div class="ct"><span class="tg">HTML</span><span class="tg">Dialog</span></div></div>
 </div>
 </section>
 <section class="sec wrap" id="apps">
@@ -614,29 +719,25 @@ addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()===
   const nav=document.querySelector('#nav');
   if(!nav||document.querySelector('#layoutSwitch'))return;
   const btn=document.createElement('button');
-  btn.type='button';btn.id='layoutSwitch';btn.setAttribute('aria-pressed','false');
-  const mobile=()=>window.matchMedia('(max-width:768px)').matches;
+  btn.type='button';btn.id='layoutSwitch';
+  const isSmall=()=>window.matchMedia('(max-width:768px)').matches;
   const paint=()=>{
-    const phone=document.documentElement.classList.contains('layout-phone');
-    const desktop=document.documentElement.classList.contains('layout-desktop');
-    btn.innerHTML=phone
-      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span>Desktop</span>'
-      : desktop
-      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg><span>Phone</span>'
-      : mobile()
+    const root=document.documentElement;
+    const phone=root.classList.contains('layout-phone');
+    const desktop=root.classList.contains('layout-desktop');
+    const showPhone=phone||(!desktop&&isSmall());
+    btn.innerHTML=showPhone
       ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span>Desktop</span>'
       : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg><span>Phone</span>';
-    btn.setAttribute('aria-label',phone?'Switch to desktop layout':desktop?'Switch to phone layout':mobile()?'Switch to desktop layout':'Switch to phone layout');
+    btn.setAttribute('aria-label',showPhone?'Switch to desktop layout':'Switch to phone layout');
     btn.setAttribute('aria-pressed',String(phone||desktop));
     btn.title=btn.getAttribute('aria-label');
   };
   btn.addEventListener('click',()=>{
     const root=document.documentElement;
-    const phone=root.classList.contains('layout-phone');
-    const desktop=root.classList.contains('layout-desktop');
+    const active=root.classList.contains('layout-phone')||root.classList.contains('layout-desktop');
     root.classList.remove('layout-phone','layout-desktop');
-    if(phone){}else if(desktop)root.classList.add('layout-phone');
-    else root.classList.add(mobile()?'layout-desktop':'layout-phone');
+    if(!active)root.classList.add(isSmall()?'layout-desktop':'layout-phone');
     const drawer=document.querySelector('#mobileDrawer'),toggle=document.querySelector('#navToggle');
     if(drawer?.classList.contains('open')){drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');toggle?.classList.remove('open');toggle?.setAttribute('aria-expanded','false');document.body.style.overflow='';}
     paint();
@@ -645,7 +746,7 @@ addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()===
   nav.insertBefore(btn,menu||null);
   window.addEventListener('resize',paint,{passive:true});
   paint();
-})();
+})(););
 
 </script>
 </body>
