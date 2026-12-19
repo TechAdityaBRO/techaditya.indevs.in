@@ -503,6 +503,37 @@ html.layout-phone .md a{width:100%;max-width:100%}
 @media(prefers-reduced-motion:reduce){.pc-part{transition:none}}
 
 
+/* Device selector and laptop illustration */
+.device-switcher{display:flex;gap:.55rem;flex-wrap:wrap;margin:0 0 1rem}
+.device-switcher button{padding:.65rem .95rem;border:1px solid var(--gb);border-radius:10px;background:var(--gt);color:var(--t2);font-size:.76rem;font-weight:700}
+.device-switcher button.is-active{background:rgba(167,139,250,.2);border-color:var(--a);color:#fff}
+.pc-lab[hidden],.laptop-lab[hidden]{display:none!important}
+.laptop-lab{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(240px,.75fr);gap:1rem;align-items:stretch}
+.laptop-stage{min-width:0;min-height:370px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(1rem,3vw,2rem);border:1px solid var(--gb);border-radius:16px;background:linear-gradient(145deg,rgba(19,25,38,.94),rgba(5,8,15,.9));overflow:hidden}
+.laptop-device{width:min(100%,490px);filter:drop-shadow(0 22px 24px rgba(0,0,0,.5));perspective:900px}
+.laptop-lid{position:relative;width:78%;margin:auto;padding:10px 10px 12px;border:2px solid #77808d;border-bottom:0;border-radius:13px 13px 4px 4px;background:linear-gradient(145deg,#cbd0d8,#4b5563 18%,#161b24 65%,#77808d)}
+.laptop-screen{aspect-ratio:16/10;padding:5px;border-radius:5px;background:#070b14;overflow:hidden}
+.laptop-screen-wall{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45rem;color:white;text-shadow:0 2px 8px #000;background:radial-gradient(ellipse at 65% 35%,rgba(95,174,255,.95),transparent 30%),radial-gradient(ellipse at 30% 75%,rgba(135,82,255,.9),transparent 40%),linear-gradient(135deg,#06172e,#0b4773 55%,#131b47)}
+.laptop-screen-wall span{font-size:.58rem;letter-spacing:.28em;opacity:.75}.laptop-screen-wall strong{font-size:clamp(1.2rem,4vw,2.3rem);font-weight:800;letter-spacing:-.04em}.laptop-screen-wall small{font: .52rem 'JetBrains Mono',monospace;letter-spacing:.2em}
+.laptop-camera{position:absolute;top:4px;left:50%;width:4px;height:4px;border-radius:50%;background:#080b12;transform:translateX(-50%)}
+.laptop-base{position:relative;width:100%;height:36px;margin-top:-1px;border:1px solid #9ca3af;border-radius:2px 2px 13px 13px;background:linear-gradient(180deg,#c5cad2,#626b78 45%,#252b35 80%,#aeb5bf);transform:perspective(500px) rotateX(12deg);transform-origin:top}
+.laptop-keyboard{position:absolute;left:18%;right:18%;top:4px;height:17px;border-radius:3px;background:repeating-linear-gradient(90deg,#202733 0 9px,#8b929d 9px 10px),repeating-linear-gradient(0deg,transparent 0 5px,#9ca3af 5px 6px);opacity:.9}
+.laptop-trackpad{position:absolute;left:40%;top:22px;width:20%;height:7px;border:1px solid #7b8490;border-radius:2px;background:rgba(20,25,34,.25)}
+.laptop-notch{position:absolute;left:47%;top:0;width:6%;height:3px;background:#414957;border-radius:0 0 4px 4px}
+.laptop-info{min-height:370px}
+@media(max-width:760px){.laptop-lab{grid-template-columns:1fr}.laptop-stage{min-height:290px}.laptop-device{width:min(100%,430px)}}
+
+/* Desktop wallpaper-inspired scenes */
+.os-screen{isolation:isolate;background-color:#0b1c3d;background-image:radial-gradient(ellipse 42% 75% at 68% 50%,rgba(53,157,255,.95),transparent 68%),radial-gradient(ellipse 35% 62% at 48% 52%,rgba(41,96,220,.95),transparent 70%),radial-gradient(ellipse 30% 48% at 28% 58%,rgba(17,39,112,.95),transparent 75%),linear-gradient(135deg,#07152e,#123c78 52%,#07142f)}
+.os-screen:after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.08) 48%,transparent 68%);mix-blend-mode:screen}
+.os-playground[data-os="mac"] .os-screen{background-color:#24103e;background-image:radial-gradient(ellipse 42% 70% at 72% 26%,rgba(255,166,88,.95),transparent 64%),radial-gradient(ellipse 44% 70% at 55% 65%,rgba(206,76,153,.92),transparent 68%),radial-gradient(ellipse 34% 55% at 28% 75%,rgba(73,67,180,.95),transparent 72%),linear-gradient(145deg,#130d32,#57265e 55%,#132d4c)}
+.os-playground[data-os="linux"] .os-screen{background-color:#24132d;background-image:radial-gradient(ellipse 50% 70% at 72% 30%,rgba(255,119,42,.95),transparent 62%),radial-gradient(ellipse 42% 62% at 35% 75%,rgba(129,42,82,.95),transparent 70%),linear-gradient(135deg,#210d2b,#63254c 56%,#24152e)}
+.os-playground[data-os="linux"] .os-switcher button.is-active{background:#e95420;border-color:#ff9b73}
+.os-playground[data-os="linux"] .os-linuxbar{background:rgba(35,17,39,.94)}
+.os-playground[data-os="mac"] .os-dock{background:rgba(30,30,38,.62);border-color:rgba(255,255,255,.32)}
+.os-playground[data-os="mac"] .os-dock button{background:rgba(255,255,255,.8)}
+.os-playground[data-os="windows"] .os-switcher button.is-active{background:#2563eb;border-color:#60a5fa}
+
 /* interactive desktop OS playground */
 .os-playground{margin-top:2rem;border:1px solid var(--gb);border-radius:18px;overflow:hidden;background:#101827;box-shadow:0 24px 70px rgba(0,0,0,.42);color:#f8fafc}
 .os-topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.65rem .9rem;background:#111827;border-bottom:1px solid rgba(255,255,255,.12);font:600 .7rem 'JetBrains Mono',monospace;color:#dbeafe}
@@ -634,9 +665,10 @@ html.layout-phone .md a{width:100%;max-width:100%}
 </div>
 </section>
 <section class="sec wrap" id="pc-lab">
-<div class="sh rv"><div class="sn">02 — Interactive hardware</div><h2 data-sw>Inside the PC</h2></div>
-<p class="pc-intro rv">Explore a desktop PC in 2D. Select a component to learn what it does, or switch the case lighting.</p>
-<div class="pc-lab rv">
+<div class="sh rv"><div class="sn">02 — Interactive hardware</div><h2 data-sw>My Hardware Lab</h2></div>
+<p class="pc-intro rv">Explore the desktop PC layout or switch to my actual laptop. Select components to inspect the hardware and specifications.</p>
+<div class="device-switcher rv" role="group" aria-label="Choose device"><button type="button" class="is-active" data-device="desktop" aria-pressed="true">🖥️ Desktop PC</button><button type="button" data-device="laptop" aria-pressed="false">💻 My ASUS laptop</button></div>
+<div class="pc-lab rv" id="desktopDevice">
   <div class="pc-stage">
     <div class="pc-case" aria-label="Interactive desktop PC illustration">
       <div class="pc-case-top"><span>ADITYA / SYSTEM 01</span><span class="pc-power" aria-hidden="true"></span></div>
@@ -665,17 +697,37 @@ html.layout-phone .md a{width:100%;max-width:100%}
     <p class="pc-hint">Tip: use Tab and Enter to explore with a keyboard.</p>
   </aside>
 </div>
+<div class="laptop-lab rv" id="laptopDevice" hidden>
+  <div class="laptop-stage">
+    <div class="laptop-device" aria-label="Illustration of an ASUS VivoBook 15 X543MA laptop">
+      <div class="laptop-lid"><div class="laptop-screen"><div class="laptop-screen-wall"><span>ASUS</span><strong>VivoBook 15</strong><small>MY LAPTOP</small></div></div><div class="laptop-camera"></div></div>
+      <div class="laptop-base"><div class="laptop-keyboard"></div><div class="laptop-trackpad"></div><div class="laptop-notch"></div></div>
+    </div>
+    <div class="pc-stage-caption"><span class="pc-live-dot"></span> ASUS VIVOBOOK 15 · X543MA</div>
+  </div>
+  <aside class="pc-info laptop-info">
+    <div class="pc-info-kicker">MY LAPTOP · HARDWARE SPECS</div>
+    <div class="pc-info-icon" aria-hidden="true">💻</div>
+    <h3>ASUS VivoBook 15 X543MA</h3>
+    <p>My everyday laptop. A compact entry-level system for learning, browsing and lightweight coding.</p>
+    <div class="pc-spec"><span>PROCESSOR</span><strong>Intel Celeron</strong></div>
+    <div class="pc-spec"><span>GRAPHICS</span><strong>Intel UHD Graphics 600</strong></div>
+    <div class="pc-spec"><span>MEMORY</span><strong>4 GB DDR4 RAM</strong></div>
+    <div class="pc-spec"><span>MODEL</span><strong>ASUS VivoBook 15 X543MA</strong></div>
+    <p class="pc-hint">Specs shown are the configuration supplied by Aditya.</p>
+  </aside>
+</div>
 </section>
 
 <section class="sec wrap" id="os-playground">
-<div class="sh rv"><div class="sn">03 — OS playground</div><h2 data-sw>A Tiny Windows Desktop</h2></div>
-<p class="pc-intro rv">A playful, browser-based Windows-style desktop mockup. Open apps, use the Start menu, and switch the wallpaper mood. Nothing is installed or changed on your device.</p>
+<div class="sh rv"><div class="sn">03 — OS playground</div><h2 data-sw>Windows · macOS · Ubuntu</h2></div>
+<p class="pc-intro rv">Explore three desktop environments with their own wallpaper-inspired backgrounds, panels and app launcher. This is a safe browser simulation, not a real operating system.</p>
 <div class="os-playground rv" id="osMock" data-os="windows">
   <div class="os-topbar"><span id="osBrand">ADITYA PC · WINDOWS 11</span><span>INTERACTIVE WEB DEMO</span></div>
   <div class="os-switcher" role="group" aria-label="Choose desktop environment">
     <button type="button" class="is-active" data-os-mode="windows" aria-pressed="true">⊞ Windows 11</button>
     <button type="button" data-os-mode="mac" aria-pressed="false"> macOS</button>
-    <button type="button" data-os-mode="linux" aria-pressed="false">🐧 Linux</button>
+    <button type="button" data-os-mode="linux" aria-pressed="false">🐧 Ubuntu</button>
   </div>
   <div class="os-screen" id="osScreen">
     <div class="os-desktop-icons">
@@ -974,12 +1026,22 @@ addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()===
   selectPart('cpu');
 })();
 
+/* Hardware device selector */
+(function(){
+ const desktop=document.querySelector('#desktopDevice'),laptop=document.querySelector('#laptopDevice');
+ const buttons=[...document.querySelectorAll('[data-device]')];
+ buttons.forEach(button=>button.addEventListener('click',()=>{
+  const showLaptop=button.dataset.device==='laptop';
+  desktop.hidden=showLaptop;laptop.hidden=!showLaptop;
+  buttons.forEach(item=>{const active=item===button;item.classList.toggle('is-active',active);item.setAttribute('aria-pressed',String(active));});
+ }));
+})();
 /* interactive Windows / macOS / Linux desktop simulator */
 (function(){
  const root=document.querySelector('#osMock');if(!root)return;
  const start=document.querySelector('#osStart'),startBtn=document.querySelector('#osStartBtn');
  const win=name=>document.querySelector('#osWin'+name[0].toUpperCase()+name.slice(1));
- const brands={windows:'ADITYA PC · WINDOWS 11',mac:'ADITYA MAC · macOS STYLE',linux:'ADITYA WORKSTATION · LINUX'};
+ const brands={windows:'ADITYA PC · WINDOWS 11',mac:'ADITYA MAC · macOS STYLE',linux:'ADITYA WORKSTATION · UBUNTU'};
  function setMode(mode){
   if(!brands[mode])return;
   root.dataset.os=mode;document.querySelector('#osBrand').textContent=brands[mode];
@@ -989,7 +1051,7 @@ addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()===
   root.querySelectorAll('[data-os-mode]').forEach(b=>{const active=b.dataset.osMode===mode;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active));});
   root.querySelectorAll('[data-os-bar]').forEach(el=>{el.hidden=el.dataset.osBar!==mode;});
   start.hidden=true;startBtn.setAttribute('aria-expanded','false');
-  const names={windows:'Start',mac:'Launchpad',linux:'Applications'};
+  const names={windows:'Start',mac:'Launchpad',linux:'Show Applications'};
   start.querySelector('h3').textContent=names[mode];
   const shell={windows:'Windows Terminal · Demo',mac:'Terminal · zsh demo',linux:'Terminal · bash demo'};
   document.querySelector('#osWinTerminal .os-window-head span').textContent='⌨️ '+shell[mode];
