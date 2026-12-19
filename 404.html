@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090914">
+  <meta name="robots" content="noindex">
+  <title>404 — Page not found | Aditya</title>
+  <link rel="icon" type="image/webp" href="/icon.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#090914;--muted:#a6a3b8;--purple:#a78bfa;--blue:#60a5fa}
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}
+    body{min-height:100svh;display:grid;place-items:center;overflow-x:hidden;padding:24px;background:radial-gradient(ellipse at 15% 15%,#33205b 0,transparent 42%),radial-gradient(ellipse at 85% 85%,#102c55 0,transparent 42%),var(--bg);color:#fff}
+    main{width:min(100%,680px);text-align:center;padding:clamp(28px,7vw,64px);border:1px solid #ffffff24;border-radius:28px;background:#ffffff09;box-shadow:inset 0 1px #ffffff20,0 24px 80px #0008;backdrop-filter:blur(16px)}
+    .brand{display:inline-flex;align-items:center;gap:9px;font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#e8e4ff}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--purple);box-shadow:0 0 16px var(--purple)}
+    .code{margin:34px 0 4px;font-size:clamp(5.5rem,23vw,10rem);font-weight:900;letter-spacing:-.09em;line-height:.9;background:linear-gradient(115deg,#fff 15%,var(--purple) 52%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+    h1{font-size:clamp(1.4rem,5vw,2rem);letter-spacing:-.04em;margin:24px 0 10px}
+    p{color:var(--muted);line-height:1.7;margin:0 auto;max-width:46ch}
+    .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:30px}
+    a{min-height:46px;display:inline-flex;align-items:center;justify-content:center;padding:0 20px;border-radius:12px;text-decoration:none;font-weight:700;transition:transform .2s,background .2s}
+    a:hover{transform:translateY(-2px)}
+    .primary{background:#fff;color:#10101a}.secondary{border:1px solid #ffffff35;color:#fff;background:#ffffff0a}
+    a:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+    .hint{margin-top:28px;font-size:.75rem;color:#77748d}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand"><span class="dot" aria-hidden="true"></span> Aditya's corner of the internet</div>
+    <div class="code" aria-label="Error 404">404</div>
+    <h1>Looks like this page went off-grid.</h1>
+    <p>The link may be outdated, or the page may have moved. No worries — you can head back to the main site and continue exploring.</p>
+    <div class="actions">
+      <a class="primary" href="/">Back to home <span aria-hidden="true">&nbsp;↗</span></a>
+      <a class="secondary" href="/#contact">Contact</a>
+    </div>
+    <div class="hint">ERROR_CODE: PAGE_NOT_FOUND</div>
+  </main>
+</body>
+</html>
