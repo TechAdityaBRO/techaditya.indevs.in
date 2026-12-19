@@ -1,0 +1,35 @@
+name: Lighthouse audit
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lighthouse-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    name: Lighthouse performance and quality audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@1e60f620b9541d3b3f8b0f2b2e6c2f6e2c4c6f2f # v4
+        with:
+          node-version: "22"
+
+      - name: Install Lighthouse CI and static server
+        run: npm install --global @lhci/cli@0.14.0 http-server@14.1.1
+
+      - name: Run Lighthouse audits
+        run: lhci autorun
