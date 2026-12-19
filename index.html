@@ -542,6 +542,43 @@ html.layout-phone .md a{width:100%;max-width:100%}
 @media(max-width:600px){.os-screen{min-height:360px;padding:1rem .5rem 4rem}.os-desktop-icons{grid-template-columns:repeat(2,66px);gap:.5rem}.os-window{width:calc(100% - 1rem);max-height:76%}.os-taskbar{gap:.2rem}.os-taskbar button{min-width:34px;padding:0 .35rem}.os-taskbar .os-clock{font-size:.56rem}}
 @media(prefers-reduced-motion:reduce){.os-playground *{scroll-behavior:auto!important;transition:none!important}}
 
+
+/* Windows / macOS / Linux desktop themes */
+.os-switcher{display:flex;gap:.45rem;flex-wrap:wrap;padding:.75rem;background:#0b1220;border-bottom:1px solid rgba(255,255,255,.1)}
+.os-switcher button{padding:.5rem .8rem;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#dbeafe;font-size:.72rem}
+.os-switcher button.is-active{background:#2563eb;border-color:#60a5fa;color:#fff}
+.os-window-head{cursor:grab;user-select:none}
+.os-window-head:active{cursor:grabbing}
+.os-window-head .os-win-controls{display:flex;gap:.3rem}
+.os-window-head .os-win-controls button{width:20px;height:20px;border-radius:50%;font-size:.65rem;line-height:1}
+.os-window-head .os-min{background:#fbbf24}.os-window-head .os-max{background:#4ade80}.os-window-head .os-x{background:#fb7185}
+.os-macbar{position:absolute;z-index:7;top:0;left:0;right:0;display:flex;justify-content:space-between;gap:.5rem;padding:.5rem .8rem;background:rgba(245,247,251,.82);backdrop-filter:blur(18px);color:#1f2937;font-size:.65rem;font-weight:600}
+.os-dock{position:absolute;z-index:7;left:50%;bottom:.5rem;transform:translateX(-50%);display:flex;align-items:center;gap:.35rem;padding:.45rem .6rem;border:1px solid rgba(255,255,255,.55);border-radius:16px;background:rgba(238,242,248,.7);backdrop-filter:blur(20px);box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.os-dock button{width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.7);font-size:1.35rem}
+.os-dock button:hover{transform:translateY(-5px)}
+.os-dock span{height:30px;border-left:1px solid #94a3b8;margin:0 .15rem}
+.os-linuxbar{position:absolute;z-index:7;bottom:0;left:0;right:0;display:flex;align-items:center;gap:.35rem;min-height:46px;padding:.4rem .65rem;background:rgba(24,24,27,.9);backdrop-filter:blur(14px);color:#fff;font-size:.65rem}
+.os-linuxbar button{padding:.4rem .55rem;border-radius:7px;background:rgba(255,255,255,.1)}
+.os-linuxbar span{margin-left:auto;white-space:nowrap}
+.os-playground[data-os="mac"] .os-screen{padding-top:2.7rem;background:radial-gradient(ellipse at 70% 20%,rgba(251,146,60,.5),transparent 36%),radial-gradient(ellipse at 20% 80%,rgba(236,72,153,.45),transparent 40%),linear-gradient(135deg,#39214e,#8b456d 55%,#244e70)}
+.os-playground[data-os="mac"] .os-window{border-radius:12px;box-shadow:0 22px 70px rgba(0,0,0,.42)}
+.os-playground[data-os="mac"] .os-window-head{background:#f0f0f2}
+.os-playground[data-os="mac"] .os-window-head .os-win-controls button{font-size:0}
+.os-playground[data-os="linux"] .os-screen{background:radial-gradient(ellipse at 70% 20%,rgba(34,197,94,.32),transparent 38%),linear-gradient(135deg,#142b26,#263b36 55%,#172b45)}
+.os-playground[data-os="linux"] .os-window{border-radius:5px;border-color:#475569}
+.os-playground[data-os="linux"] .os-window-head{background:#252b35;color:#f8fafc}
+.os-playground[data-os="linux"] .os-window-head button{color:#f8fafc}
+.os-playground[data-os="linux"] .os-window-head button:hover{background:#475569}
+.os-playground[data-os="linux"] .os-window-body{background:#f8fafc}
+.os-playground[data-os="linux"] .os-terminal{background:#111827;color:#86efac}
+.os-playground[data-os="linux"] .os-start{border-radius:8px;background:#202b2a;color:#f8fafc;border-color:#52645c}
+.os-playground[data-os="linux"] .os-start-grid button{background:#34433d;color:#fff}
+.os-playground[data-os="linux"] .os-start-grid button:hover{background:#456154}
+.os-playground[data-os="mac"] .os-start{bottom:4.2rem}
+.os-playground[data-os="mac"] .os-screen{padding-bottom:5rem}
+.os-playground[data-os="linux"] .os-screen{padding-bottom:4rem}
+@media(max-width:600px){.os-macbar{font-size:.53rem}.os-dock{gap:.2rem}.os-dock button{width:34px;height:36px;font-size:1.1rem}.os-linuxbar{gap:.18rem;padding:.3rem}.os-linuxbar button{padding:.35rem;font-size:.58rem}.os-linuxbar span{font-size:.55rem}}
+
 </style>
 </head>
 <body>
@@ -623,8 +660,13 @@ html.layout-phone .md a{width:100%;max-width:100%}
 <section class="sec wrap" id="os-playground">
 <div class="sh rv"><div class="sn">03 — OS playground</div><h2 data-sw>A Tiny Windows Desktop</h2></div>
 <p class="pc-intro rv">A playful, browser-based Windows-style desktop mockup. Open apps, use the Start menu, and switch the wallpaper mood. Nothing is installed or changed on your device.</p>
-<div class="os-playground rv" id="osMock">
-  <div class="os-topbar"><span>ADITYA PC · WEB SIMULATOR</span><span>DEMO MODE</span></div>
+<div class="os-playground rv" id="osMock" data-os="windows">
+  <div class="os-topbar"><span id="osBrand">ADITYA PC · WINDOWS 11</span><span>INTERACTIVE WEB DEMO</span></div>
+  <div class="os-switcher" role="group" aria-label="Choose desktop environment">
+    <button type="button" class="is-active" data-os-mode="windows" aria-pressed="true">⊞ Windows 11</button>
+    <button type="button" data-os-mode="mac" aria-pressed="false"> macOS</button>
+    <button type="button" data-os-mode="linux" aria-pressed="false">🐧 Linux</button>
+  </div>
   <div class="os-screen" id="osScreen">
     <div class="os-desktop-icons">
       <button class="os-icon" data-os-open="files"><b>📁</b>File Explorer</button>
@@ -649,7 +691,10 @@ html.layout-phone .md a{width:100%;max-width:100%}
       <div class="os-window-body"><strong>Personalization</strong><div class="os-settings-row"><span>Wallpaper mood</span><button class="os-action" id="osWallpaper">Change</button></div><div class="os-settings-row"><span>About this demo</span><span>AdityaOS · Web</span></div><p class="os-note">A fictional desktop interface built for the portfolio.</p></div>
     </section>
     <div class="os-start" id="osStart" hidden><h3>Start</h3><div class="os-start-grid"><button data-os-open="files">📁 Files</button><button data-os-open="browser">🌐 Browser</button><button data-os-open="terminal">⌨️ Terminal</button><button data-os-open="settings">⚙️ Settings</button><button data-os-close-all>Close apps</button><button data-os-start-close>Dismiss</button></div></div>
-    <div class="os-taskbar"><button type="button" id="osStartBtn" aria-label="Open Start menu" aria-expanded="false">⊞</button><button type="button" data-os-open="files" aria-label="Open File Explorer">📁</button><button type="button" data-os-open="browser" aria-label="Open Browser">🌐</button><button type="button" data-os-open="terminal" aria-label="Open Terminal">⌨️</button><button type="button" data-os-open="settings" aria-label="Open Settings">⚙️</button><span class="os-clock">12:00 · DEMO</span></div>
+    <div class="os-taskbar os-winbar" data-os-bar="windows"><button type="button" id="osStartBtn" aria-label="Open Start menu" aria-expanded="false">⊞</button><button type="button" data-os-open="files" aria-label="Open File Explorer">📁</button><button type="button" data-os-open="browser" aria-label="Open Browser">🌐</button><button type="button" data-os-open="terminal" aria-label="Open Terminal">⌨️</button><button type="button" data-os-open="settings" aria-label="Open Settings">⚙️</button><span class="os-clock" id="osClockWin">12:00</span></div>
+    <div class="os-macbar" data-os-bar="mac" hidden><span>　Finder　File　Edit　View　Go　Window</span><span>Wi-Fi　🔋　12:00</span></div>
+    <div class="os-dock" data-os-bar="mac" hidden><button type="button" data-os-start aria-label="Open Launchpad">🚀</button><button data-os-open="files" aria-label="Finder">😊</button><button data-os-open="browser" aria-label="Safari">🧭</button><button data-os-open="terminal" aria-label="Terminal">⬛</button><button data-os-open="settings" aria-label="System Settings">⚙️</button><span></span><button data-os-close-all aria-label="Close all apps">🗑️</button></div>
+    <div class="os-linuxbar" data-os-bar="linux" hidden><button type="button" id="osLinuxMenu">☰　Activities</button><button data-os-open="files" aria-label="Files">📁</button><button data-os-open="browser" aria-label="Browser">🌐</button><button data-os-open="terminal" aria-label="Terminal">⌨️</button><button data-os-open="settings" aria-label="Settings">⚙️</button><span>Workspace 1　　12:00</span></div>
   </div>
 </div>
 </section>
@@ -919,23 +964,51 @@ addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()===
   selectPart('cpu');
 })();
 
-/* tiny interactive Windows-style desktop mockup */
+/* interactive Windows / macOS / Linux desktop simulator */
 (function(){
  const root=document.querySelector('#osMock');if(!root)return;
  const start=document.querySelector('#osStart'),startBtn=document.querySelector('#osStartBtn');
  const win=name=>document.querySelector('#osWin'+name[0].toUpperCase()+name.slice(1));
+ const brands={windows:'ADITYA PC · WINDOWS 11',mac:'ADITYA MAC · macOS STYLE',linux:'ADITYA WORKSTATION · LINUX'};
+ function setMode(mode){
+  if(!brands[mode])return;
+  root.dataset.os=mode;document.querySelector('#osBrand').textContent=brands[mode];
+  root.querySelectorAll('[data-os-mode]').forEach(b=>{const active=b.dataset.osMode===mode;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active));});
+  root.querySelectorAll('[data-os-bar]').forEach(el=>{el.hidden=el.dataset.osBar!==mode;});
+  start.hidden=true;startBtn.setAttribute('aria-expanded','false');
+  const names={windows:'Start',mac:'Launchpad',linux:'Applications'};
+  start.querySelector('h3').textContent=names[mode];
+  const shell={windows:'Windows Terminal · Demo',mac:'Terminal · zsh demo',linux:'Terminal · bash demo'};
+  document.querySelector('#osWinTerminal .os-window-head span').textContent='⌨️ '+shell[mode];
+  document.querySelector('#osWinFiles .os-window-head span').textContent=mode==='mac'?'😊 Finder':mode==='linux'?'📁 Files':'📁 File Explorer';
+ }
  function openApp(name){const el=win(name);if(!el)return;el.hidden=false;start.hidden=true;startBtn.setAttribute('aria-expanded','false');}
  function closeApp(name){const el=win(name);if(el)el.hidden=true;}
+ root.querySelectorAll('[data-os-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.osMode)));
  root.querySelectorAll('[data-os-open]').forEach(b=>b.addEventListener('click',()=>openApp(b.dataset.osOpen)));
  root.querySelectorAll('[data-os-close]').forEach(b=>b.addEventListener('click',()=>closeApp(b.dataset.osClose)));
  startBtn.addEventListener('click',()=>{start.hidden=!start.hidden;startBtn.setAttribute('aria-expanded',String(!start.hidden));});
  root.querySelector('[data-os-start-close]').addEventListener('click',()=>{start.hidden=true;startBtn.setAttribute('aria-expanded','false');});
- root.querySelector('[data-os-close-all]').addEventListener('click',()=>{['files','browser','terminal','settings'].forEach(closeApp);start.hidden=true;startBtn.setAttribute('aria-expanded','false');});
+ root.querySelectorAll('[data-os-close-all]').forEach(b=>b.addEventListener('click',()=>{['files','browser','terminal','settings'].forEach(closeApp);start.hidden=true;startBtn.setAttribute('aria-expanded','false');}));
+ const toggleLauncher=()=>{start.hidden=!start.hidden;startBtn.setAttribute('aria-expanded',String(!start.hidden));};\n document.querySelector('#osLinuxMenu').addEventListener('click',toggleLauncher);\n root.querySelectorAll('[data-os-start]').forEach(b=>b.addEventListener('click',toggleLauncher));
  document.querySelector('#osWallpaper').addEventListener('click',()=>root.classList.toggle('os-light'));
  document.querySelector('#osBrowserForm').addEventListener('submit',e=>{e.preventDefault();const value=document.querySelector('#osAddress').value.trim();document.querySelector('#osBrowserMessage').textContent=value?'Demo navigation requested for '+value+'. External browsing is disabled in this mockup.':'Enter a demo address.';});
  document.querySelector('#osTerminalForm').addEventListener('submit',e=>{e.preventDefault();const input=document.querySelector('#osCommand'),out=document.querySelector('#osTerminalText'),cmd=input.value.trim().toLowerCase();const answers={help:'Available: help, whoami, date, clear',whoami:'guest@aditya-demo',date:new Date().toLocaleString()};if(cmd==='clear')out.innerHTML='AdityaOS [Demo Shell]';else out.innerHTML+='\n&gt; '+cmd+'\n'+(answers[cmd]||'Unknown demo command. Type help.').replace(/&/g,'&amp;').replace(/</g,'&lt;');input.value='';});
+ // Window controls: minimize hides a window; maximize toggles a fitted full-screen state.
+ root.querySelectorAll('.os-window').forEach(panel=>{
+  const head=panel.querySelector('.os-window-head');if(!head)return;
+  const close=head.querySelector('[data-os-close]');
+  if(close){const controls=document.createElement('span');controls.className='os-win-controls';
+   const min=document.createElement('button');min.type='button';min.className='os-min';min.textContent='−';min.setAttribute('aria-label','Minimize window');min.addEventListener('click',()=>panel.hidden=true);
+   const max=document.createElement('button');max.type='button';max.className='os-max';max.textContent='□';max.setAttribute('aria-label','Maximize or restore window');max.addEventListener('click',()=>{const on=panel.classList.toggle('os-maximized');panel.style.width=on?'calc(100% - 1rem)':'';panel.style.height=on?'calc(100% - 5.5rem)':'';panel.style.left=on?'50%':'';panel.style.top=on?'50%':'';panel.style.transform=on?'translate(-50%,-50%)':'';});
+   close.classList.add('os-x');controls.append(min,max,close);head.append(controls);
+  }
+  let drag=null;head.addEventListener('pointerdown',e=>{if(e.target.closest('button')||window.matchMedia('(max-width:600px)').matches)return;const r=panel.getBoundingClientRect(),p=root.querySelector('.os-screen').getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top,p};head.setPointerCapture(e.pointerId);});
+  head.addEventListener('pointermove',e=>{if(!drag)return;panel.style.transform='none';panel.style.left=Math.max(0,Math.min(drag.p.width-panel.offsetWidth,e.clientX-drag.p.left-drag.x))+'px';panel.style.top=Math.max(0,Math.min(drag.p.height-panel.offsetHeight-45,e.clientY-drag.p.top-drag.y))+'px';});
+  const stop=()=>drag=null;head.addEventListener('pointerup',stop);head.addEventListener('pointercancel',stop);
+ });
+ setMode('windows');
 })();
-
 </script>
 </body>
 </html>
