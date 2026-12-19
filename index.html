@@ -454,6 +454,54 @@ html.layout-phone .md a{width:100%;max-width:100%}
 }
 @media(prefers-reduced-motion:reduce){.project-art *{animation:none!important;transition:none!important}}
 
+
+/* Interactive 2D PC lab */
+.pc-intro{max-width:62ch;color:var(--t2);font-size:.92rem;margin:-.35rem 0 1.4rem}
+.pc-lab{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(240px,.75fr);gap:1rem;align-items:stretch}
+.pc-stage,.pc-info{min-width:0;border:1px solid var(--gb);border-radius:16px;background:rgba(8,10,18,.72);box-shadow:inset 0 1px 0 var(--gel),0 12px 32px rgba(0,0,0,.3)}
+.pc-stage{padding:clamp(1rem,3vw,2rem);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.pc-case{width:min(100%,430px);height:370px;padding:13px 15px 12px;border:2px solid rgba(255,255,255,.32);border-radius:18px;background:linear-gradient(145deg,#303442,#11141d 48%,#090b11);box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.25);position:relative}
+.pc-case:before{content:"";position:absolute;inset:8px;border:1px solid rgba(255,255,255,.09);border-radius:12px;pointer-events:none}
+.pc-case-top{height:24px;display:flex;align-items:center;justify-content:space-between;font:600 .55rem 'JetBrains Mono',monospace;letter-spacing:.12em;color:rgba(255,255,255,.58);padding:0 5px 8px}
+.pc-power{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 12px #4ade80}
+.pc-interior{height:calc(100% - 46px);position:relative;border:1px solid rgba(255,255,255,.12);border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#080b13,#151a27 55%,#080a10)}
+.pc-interior:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 52% 45%,rgba(167,139,250,.12),transparent 58%),linear-gradient(90deg,transparent 49.7%,rgba(255,255,255,.035) 50%,transparent 50.3%);pointer-events:none}
+.pc-mobo{position:absolute;left:23%;top:9%;width:54%;height:82%;border:2px solid rgba(96,165,250,.4);border-radius:8px;background:linear-gradient(135deg,rgba(30,45,65,.9),rgba(12,20,32,.95));box-shadow:inset 0 0 22px rgba(96,165,250,.1)}
+.pc-mobo:before,.pc-mobo:after{content:"";position:absolute;background:rgba(96,165,250,.24)}
+.pc-mobo:before{left:12%;right:12%;top:12%;height:1px;box-shadow:0 30px rgba(96,165,250,.18),0 60px rgba(96,165,250,.18),0 90px rgba(96,165,250,.18)}
+.pc-mobo:after{top:10%;bottom:10%;left:50%;width:1px}
+.pc-part{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.42);border-radius:6px;background:linear-gradient(145deg,rgba(40,48,66,.96),rgba(8,12,20,.98));color:#fff;font:700 .62rem 'JetBrains Mono',monospace;letter-spacing:.04em;box-shadow:0 5px 14px rgba(0,0,0,.5),0 0 14px rgba(167,139,250,.13);transition:transform .2s,border-color .2s,box-shadow .2s,background .2s;touch-action:manipulation}
+.pc-part:hover,.pc-part:focus-visible,.pc-part.is-selected{transform:translateY(-2px);border-color:#c4b5fd;box-shadow:0 0 0 2px rgba(167,139,250,.22),0 0 22px rgba(167,139,250,.32)}
+.pc-part span{pointer-events:none}
+.pc-part-mobo{left:26%;top:13%;width:48%;height:72%;opacity:.25}
+.pc-part-cpu{left:39%;top:27%;width:22%;height:18%;background:linear-gradient(145deg,#3d4260,#151a2b)}
+.pc-part-ram{left:65%;top:18%;width:9%;height:48%;writing-mode:vertical-rl;letter-spacing:.08em}
+.pc-part-gpu{left:29%;top:58%;width:57%;height:15%;background:linear-gradient(90deg,#252c3d,#080d17);border-color:rgba(96,165,250,.65)}
+.pc-part-storage{left:9%;top:63%;width:14%;height:13%;font-size:.52rem}
+.pc-part-cooling{right:8%;top:8%;width:15%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#333d56 0 20%,#111827 22% 62%,#4b5563 64% 67%,#10131c 69%)}
+.pc-cable{position:absolute;z-index:1;border:2px solid rgba(167,139,250,.25);border-left:0;border-bottom:0;border-radius:0 14px 0 0;pointer-events:none}
+.pc-cable-one{right:8%;bottom:10%;width:35%;height:25%}.pc-cable-two{left:7%;top:8%;width:17%;height:32%;transform:rotate(180deg)}
+.pc-case-foot{display:flex;justify-content:space-between;padding:8px 12px 0}.pc-case-foot i{width:46px;height:4px;border-radius:8px;background:#08090d}
+.pc-stage-caption{display:flex;align-items:center;gap:.5rem;margin-top:1rem;font:600 .58rem 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t3)}
+.pc-live-dot{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 9px var(--ok)}
+.pc-info{padding:1.35rem;display:flex;flex-direction:column;align-items:flex-start;min-height:370px}
+.pc-info-kicker{font:600 .6rem 'JetBrains Mono',monospace;letter-spacing:.13em;color:var(--a)}
+.pc-info-icon{display:grid;place-items:center;width:48px;height:48px;margin:1.3rem 0 .75rem;border:1px solid rgba(167,139,250,.35);border-radius:12px;background:rgba(167,139,250,.1);font-size:1.4rem;color:#c4b5fd}
+.pc-info h3{font-size:1.25rem;line-height:1.2;margin-bottom:.55rem}
+.pc-info p{font-size:.82rem;line-height:1.6;color:var(--t2)}
+.pc-spec{display:flex;flex-direction:column;gap:.15rem;width:100%;padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,.09)}
+.pc-spec span{font:600 .55rem 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--t3)}
+.pc-spec strong{font-size:.76rem;font-weight:600;color:#fff}
+.pc-rgb{display:flex;align-items:center;gap:.6rem;margin-top:1rem;padding:.65rem .8rem;border:1px solid var(--gb);border-radius:9px;background:var(--gt);font-size:.72rem;font-weight:600}
+.pc-rgb-swatch{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#60a5fa);box-shadow:0 0 12px #a78bfa}
+.pc-lab.rgb-off .pc-case{filter:saturate(.25)}
+.pc-lab.rgb-off .pc-power,.pc-lab.rgb-off .pc-live-dot{box-shadow:none}
+.pc-lab.rgb-off .pc-part{box-shadow:0 4px 10px rgba(0,0,0,.45)}
+.pc-hint{margin-top:auto;padding-top:1rem;font: .62rem 'JetBrains Mono',monospace!important;color:var(--t3)!important}
+@media(max-width:760px){.pc-lab{grid-template-columns:1fr}.pc-case{height:330px;width:min(100%,390px)}.pc-info{min-height:300px}.pc-hint{margin-top:1rem}}
+@media(max-width:380px){.pc-case{height:290px;padding:10px}.pc-part{font-size:.55rem}.pc-info{padding:1rem}}
+@media(prefers-reduced-motion:reduce){.pc-part{transition:none}}
+
 </style>
 </head>
 <body>
@@ -462,10 +510,10 @@ html.layout-phone .md a{width:100%;max-width:100%}
 <div id="progress"></div>
 <nav class="nav" id="nav">
 <a href="#top" class="brand"><span class="bd"></span>Aditya</a>
-<div class="nl"><a href="#work">Work</a><a href="#apps">OSINT</a><a href="#videos">Videos</a><a href="#stats">Stats</a><a href="#connect">Connect</a><a href="#about">About</a><a href="/emails">Emails</a><a href="#contact">Contact</a></div>
+<div class="nl"><a href="#work">Work</a><a href="#pc-lab">PC Lab</a><a href="#apps">OSINT</a><a href="#videos">Videos</a><a href="#stats">Stats</a><a href="#connect">Connect</a><a href="#about">About</a><a href="/emails">Emails</a><a href="#contact">Contact</a></div>
 <button class="nt" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </nav>
-<div class="md" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile navigation" aria-hidden="true"><a href="#work">Work</a><a href="#apps">OSINT</a><a href="#videos">Videos</a><a href="#stats">Stats</a><a href="#connect">Connect</a><a href="#about">About</a><a href="/emails">Emails</a><a href="#contact">Contact</a></div>
+<div class="md" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile navigation" aria-hidden="true"><a href="#work">Work</a><a href="#pc-lab">PC Lab</a><a href="#apps">OSINT</a><a href="#videos">Videos</a><a href="#stats">Stats</a><a href="#connect">Connect</a><a href="#about">About</a><a href="/emails">Emails</a><a href="#contact">Contact</a></div>
 <main id="top">
 <header class="hero wrap">
 <div class="hg" aria-hidden="true"></div>
@@ -496,6 +544,39 @@ html.layout-phone .md a{width:100%;max-width:100%}
 <a class="cd rv" data-d="3" href="https://d1mstudios-all-apps-hub.oneapp.dev/" target="_blank" rel="noopener noreferrer"><div class="project-art art-hub" aria-hidden="true"><span class="art-label">D1M STUDIOS / HUB</span><span class="art-tiles"><i>01</i><i>02</i><i>03</i><i>04</i></span><span class="art-orb"></span></div><span class="cb">D1M Studios</span><h3>D1M Hub</h3><p>The official app directory for D1M Studios. Discover apps, games, and community projects in one place.</p><div class="ct"><span class="tg">Apps</span><span class="tg">Directory</span></div></a>
 <a class="cd rv" href="https://d1mstudios-brosoftware-join.oneapp.dev/" target="_blank" rel="noopener noreferrer"><div class="project-art art-zapdos" aria-hidden="true"><span class="art-label">ZAPDOS / AI RESEARCH</span><span class="art-core"></span><span class="art-pulse"></span><span class="art-caption">ASK · EXPLORE · DISCOVER</span></div><span class="cb">D1M · AI</span><h3>Zapdos AI</h3><p>Research assistant AI by D1M Studios and BRO SOFTWARE. Searches public web sources to help you find answers.</p><div class="ct"><span class="tg">AI</span><span class="tg">Research</span></div></a>
 <div class="cd rv" id="dialogCard" role="button" tabindex="0" style="cursor:pointer" data-d="2"><div class="project-art art-dialog" aria-hidden="true"><span class="art-label">NATIVE / HTML</span><span class="art-modal"><i></i><i></i><b>Native dialog</b><em></em></span></div><span class="cb">Native HTML</span><h3>Native Dialog</h3><p>Click to open a native HTML <code>&lt;dialog&gt;</code> element. Built-in modal functionality without external libraries.</p><div class="ct"><span class="tg">HTML</span><span class="tg">Dialog</span></div></div>
+</div>
+</section>
+<section class="sec wrap" id="pc-lab">
+<div class="sh rv"><div class="sn">02 — Interactive hardware</div><h2 data-sw>Inside the PC</h2></div>
+<p class="pc-intro rv">Explore a desktop PC in 2D. Select a component to learn what it does, or switch the case lighting.</p>
+<div class="pc-lab rv">
+  <div class="pc-stage">
+    <div class="pc-case" aria-label="Interactive desktop PC illustration">
+      <div class="pc-case-top"><span>ADITYA / SYSTEM 01</span><span class="pc-power" aria-hidden="true"></span></div>
+      <div class="pc-interior">
+        <div class="pc-mobo" aria-hidden="true"></div>
+        <button class="pc-part pc-part-mobo" type="button" data-pc-part="motherboard" aria-label="Motherboard"><span>MB</span></button>
+        <button class="pc-part pc-part-cpu" type="button" data-pc-part="cpu" aria-label="CPU"><span>CPU</span></button>
+        <button class="pc-part pc-part-ram" type="button" data-pc-part="ram" aria-label="RAM"><span>RAM</span></button>
+        <button class="pc-part pc-part-gpu" type="button" data-pc-part="gpu" aria-label="Graphics card"><span>GPU</span></button>
+        <button class="pc-part pc-part-storage" type="button" data-pc-part="storage" aria-label="Storage"><span>SSD</span></button>
+        <button class="pc-part pc-part-cooling" type="button" data-pc-part="cooling" aria-label="Cooling"><span>FAN</span></button>
+        <div class="pc-cable pc-cable-one" aria-hidden="true"></div><div class="pc-cable pc-cable-two" aria-hidden="true"></div>
+      </div>
+      <div class="pc-case-foot" aria-hidden="true"><i></i><i></i></div>
+    </div>
+    <div class="pc-stage-caption"><span class="pc-live-dot"></span> COMPONENT MAP <span>·</span> SELECT A PART</div>
+  </div>
+  <aside class="pc-info" aria-live="polite" aria-atomic="true">
+    <div class="pc-info-kicker">COMPONENT DETAILS</div>
+    <div class="pc-info-icon" id="pcInfoIcon" aria-hidden="true">⌘</div>
+    <h3 id="pcInfoTitle">Choose a component</h3>
+    <p id="pcInfoText">Tap or click any highlighted part inside the PC to see what it does.</p>
+    <div class="pc-spec"><span>ROLE</span><strong id="pcInfoRole">Waiting for selection</strong></div>
+    <div class="pc-spec"><span>WHY IT MATTERS</span><strong id="pcInfoWhy">Every part has a job</strong></div>
+    <button class="pc-rgb" id="pcRgbToggle" type="button" aria-pressed="true"><span class="pc-rgb-swatch"></span><span>RGB lighting: On</span></button>
+    <p class="pc-hint">Tip: use Tab and Enter to explore with a keyboard.</p>
+  </aside>
 </div>
 </section>
 <section class="sec wrap" id="apps">
@@ -731,6 +812,36 @@ addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()===
   nav.insertBefore(btn,menu||null);
   window.addEventListener('resize',paint,{passive:true});
   paint();
+})();
+
+
+/* interactive 2D PC component explorer */
+(function(){
+  const lab=document.querySelector('.pc-lab');
+  if(!lab)return;
+  const parts={
+    motherboard:{title:'Motherboard',icon:'▦',text:'The main circuit board that connects the processor, memory, storage, graphics and other devices.',role:'Connects every major component',why:'It lets the hardware communicate and work together.'},
+    cpu:{title:'CPU · Processor',icon:'▣',text:'The central processing unit executes instructions and handles the calculations that programs need.',role:'Runs program instructions',why:'It has a major effect on general computing performance.'},
+    ram:{title:'RAM · Memory',icon:'▤',text:'Random access memory temporarily holds the data and apps your computer is actively using.',role:'Fast temporary workspace',why:'More suitable memory capacity helps keep multiple apps responsive.'},
+    gpu:{title:'GPU · Graphics card',icon:'▰',text:'The graphics processing unit handles visual workloads such as rendering the desktop, games and creative projects.',role:'Processes graphics and parallel workloads',why:'It can improve gaming, 3D and GPU-accelerated tasks.'},
+    storage:{title:'SSD · Storage',icon:'▱',text:'A solid-state drive stores your operating system, applications and files even when the PC is powered off.',role:'Long-term data storage',why:'Fast storage helps the system start and apps load quickly.'},
+    cooling:{title:'Cooling · Fans',icon:'◉',text:'Fans and heatsinks move heat away from components so they can operate within safe temperatures.',role:'Moves heat out of the case',why:'Good airflow helps maintain stable performance.'}
+  };
+  const title=document.querySelector('#pcInfoTitle'),desc=document.querySelector('#pcInfoText'),icon=document.querySelector('#pcInfoIcon'),role=document.querySelector('#pcInfoRole'),why=document.querySelector('#pcInfoWhy');
+  const buttons=[...lab.querySelectorAll('[data-pc-part]')];
+  function selectPart(key){
+    const item=parts[key];if(!item)return;
+    buttons.forEach(button=>{const active=button.dataset.pcPart===key;button.classList.toggle('is-selected',active);button.setAttribute('aria-pressed',String(active));});
+    title.textContent=item.title;desc.textContent=item.text;icon.textContent=item.icon;role.textContent=item.role;why.textContent=item.why;
+  }
+  buttons.forEach(button=>button.addEventListener('click',()=>selectPart(button.dataset.pcPart)));
+  const rgb=document.querySelector('#pcRgbToggle');
+  rgb?.addEventListener('click',()=>{
+    const off=lab.classList.toggle('rgb-off');
+    rgb.setAttribute('aria-pressed',String(!off));
+    rgb.querySelector('span:last-child').textContent='RGB lighting: '+(off?'Off':'On');
+  });
+  selectPart('cpu');
 })();
 
 </script>
